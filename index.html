@@ -653,10 +653,10 @@ function drawVoice(){const sel=document.getElementById('vsel');if(!sel)return;
  sel.innerHTML=VOICES.length?VOICES.map(x=>`<option value="${x.name.replace(/"/g,'&quot;')}" ${voice&&x.name===voice.name?'selected':''}>${x.name.replace(/</g,'&lt;')}</option>`).join(''):'<option>Voz padrão do aparelho</option>';
  document.querySelectorAll('[data-vf]').forEach(b=>b.setAttribute('aria-pressed',String(VS.fairy===(b.dataset.vf==='1'))))}
 try{loadVoice();speechSynthesis.onvoiceschanged=loadVoice}catch(e){}
-const mkU=(t,rate)=>{const u=new SpeechSynthesisUtterance(t.toLowerCase());u.lang='pt-BR';if(voice)u.voice=voice;u.rate=rate;u.pitch=VS.fairy?1.5:1.05;u.volume=1;return u};
-const sayP=(t,rate=.9)=>new Promise(r=>{let done=false;const end=()=>{if(!done){done=true;r()}};
+const mkU=(t,rate)=>{const u=new SpeechSynthesisUtterance(t.toLowerCase());u.lang='pt-BR';if(voice)u.voice=voice;u.rate=rate;u.pitch=VS.fairy?1.22:1.0;u.volume=1;return u};
+const sayP=(t,rate=.95)=>new Promise(r=>{let done=false;const end=()=>{if(!done){done=true;r()}};
  try{const u=mkU(t,rate);u.onend=end;u.onerror=end;speechSynthesis.speak(u);setTimeout(end,900+t.length*230)}catch(e){setTimeout(end,600)}});
-const readLine=(ws,rate=.85)=>new Promise(r=>{
+const readLine=(ws,rate=.92)=>new Promise(r=>{
  const words=ws.map(w=>w.textContent);let txt='',starts=[];words.forEach(w=>{starts.push(txt.length);txt+=w+' '});
  let cur=-1,got=false,timer=null,done=false;
  const mark=i=>{if(i===cur||i<0)return;for(let k=0;k<ws.length;k++)ws[k].className='w'+(k<i?' done':k===i?' now':'');cur=i};
