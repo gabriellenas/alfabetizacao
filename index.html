@@ -606,7 +606,7 @@ const STORIES=[
  {g:'Lendas do Pará',n:'longa',t:'A vitória-régia',p:'vitoria',s:['NAIÁ ERA UMA MENINA QUE AMAVA A LUA.','TODA NOITE, ELA OLHAVA PARA O CÉU.','ELA QUERIA MUITO TOCAR NA LUA.','UMA NOITE, NAIÁ VIU A LUA DENTRO DO LAGO.','ENTÃO ELA PULOU NA ÁGUA PARA PEGAR A LUA.','A LUA FICOU COMOVIDA E FEZ DE NAIÁ UMA FLOR.','ASSIM NASCEU A VITÓRIA-RÉGIA, A ESTRELA DAS ÁGUAS.']}
 ];
 const STICK=['🌸','🎤','⭐','🫐','💖','🦋','👑','🎵','🌈','🐟','🍫','💃'];
-const YES=['Arrasou, Tauane!','Você é uma estrela!','Isso! Leu devagarinho e acertou!','Que show!','Mandou muito bem!'];
+const YES=['Muito bem, Tauane!','Isso mesmo!','Acertou!','Boa! Leu com calma e acertou.','Certinho!'];
 const NO=['Quase! Vamos ouvir de novo?','Olha de novo, devagarinho.','Tudo bem errar. Tenta mais uma vez!'];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
@@ -643,9 +643,9 @@ function drawRep(){drawRef();const el=document.getElementById('rep');if(!el)retu
  el.innerHTML=e.length?'<div class="words">'+e.map(([w,n])=>{const o=WORDS.find(x=>x.w===w);return `<span>${o?o.e+' ':''}<b>${w}</b>${n>1?`<i>${n}x</i>`:''}</span>`}).join('')+'</div>':'<p class="small">Nenhuma palavra errada ainda.</p>'}
 
 let voice=null,VOICES=[];
-const VS={name:'',fairy:true};
-try{Object.assign(VS,JSON.parse(localStorage.getItem('tauane-voz')||'{}'))}catch(e){}
-const saveVS=()=>{try{localStorage.setItem('tauane-voz',JSON.stringify(VS))}catch(e){}};
+const VS={name:'',fairy:false};
+try{Object.assign(VS,JSON.parse(localStorage.getItem('tauane-voz2')||'{}'))}catch(e){}
+const saveVS=()=>{try{localStorage.setItem('tauane-voz2',JSON.stringify(VS))}catch(e){}};
 const score=x=>(/pt-BR|pt_BR/i.test(x.lang)?20:0)+(/natural|neural|online|premium|enhanced|melhorad|aprimorad/i.test(x.name)?12:0)+(/google/i.test(x.name)?8:0)+(/luciana|francisca|thalita|vit[oó]ria|camila|fernanda|joana|catarina/i.test(x.name)?6:0)+(/female|feminin|mulher/i.test(x.name)?2:0)-(/compact|eloquence|daniel|ant[oô]nio|felipe|ricardo|male|masculin/i.test(x.name)?6:0);
 const loadVoice=()=>{try{VOICES=speechSynthesis.getVoices().filter(x=>/^pt/i.test(x.lang)).sort((a,b)=>score(b)-score(a));
  voice=VOICES.find(x=>x.name===VS.name)||VOICES[0]||null;drawVoice()}catch(e){}};
@@ -653,10 +653,10 @@ function drawVoice(){const sel=document.getElementById('vsel');if(!sel)return;
  sel.innerHTML=VOICES.length?VOICES.map(x=>`<option value="${x.name.replace(/"/g,'&quot;')}" ${voice&&x.name===voice.name?'selected':''}>${x.name.replace(/</g,'&lt;')}</option>`).join(''):'<option>Voz padrão do aparelho</option>';
  document.querySelectorAll('[data-vf]').forEach(b=>b.setAttribute('aria-pressed',String(VS.fairy===(b.dataset.vf==='1'))))}
 try{loadVoice();speechSynthesis.onvoiceschanged=loadVoice}catch(e){}
-const mkU=(t,rate)=>{const u=new SpeechSynthesisUtterance(t.toLowerCase());u.lang='pt-BR';if(voice)u.voice=voice;u.rate=rate;u.pitch=VS.fairy?1.22:1.0;u.volume=1;return u};
-const sayP=(t,rate=.95)=>new Promise(r=>{let done=false;const end=()=>{if(!done){done=true;r()}};
+const mkU=(t,rate)=>{const u=new SpeechSynthesisUtterance(t.toLowerCase());u.lang='pt-BR';if(voice)u.voice=voice;u.rate=rate;u.pitch=VS.fairy?1.12:1.0;u.volume=1;return u};
+const sayP=(t,rate=1)=>new Promise(r=>{let done=false;const end=()=>{if(!done){done=true;r()}};
  try{const u=mkU(t,rate);u.onend=end;u.onerror=end;speechSynthesis.speak(u);setTimeout(end,900+t.length*230)}catch(e){setTimeout(end,600)}});
-const readLine=(ws,rate=.92)=>new Promise(r=>{
+const readLine=(ws,rate=.95)=>new Promise(r=>{
  const words=ws.map(w=>w.textContent);let txt='',starts=[];words.forEach(w=>{starts.push(txt.length);txt+=w+' '});
  let cur=-1,got=false,timer=null,done=false;
  const mark=i=>{if(i===cur||i<0)return;for(let k=0;k<ws.length;k++)ws[k].className='w'+(k<i?' done':k===i?' now':'');cur=i};
@@ -821,8 +821,8 @@ $('menu').onclick=e=>{const b=e.target.closest('button');if(!b)return;train=null
 
 const start0=()=>{drawVoice();
  $('vsel').onchange=e=>{VS.name=e.target.value;voice=VOICES.find(x=>x.name===VS.name)||voice;saveVS()};
- document.querySelectorAll('[data-vf]').forEach(b=>b.onclick=()=>{VS.fairy=b.dataset.vf==='1';saveVS();drawVoice();say('Oi, Tauane! Eu sou a fada Jujuba. Vamos ler juntas?')});
- $('vtest').onclick=()=>say('Oi, Tauane! Eu sou a fada Jujuba. Vamos ler juntas?')};
+ document.querySelectorAll('[data-vf]').forEach(b=>b.onclick=()=>{VS.fairy=b.dataset.vf==='1';saveVS();drawVoice();say('Oi, Tauane! Vamos ler juntas?')});
+ $('vtest').onclick=()=>say('Oi, Tauane! Vamos ler juntas?')};
 const start=d=>{start0();
  if(IMG.palco){const h=document.querySelector('.hero svg');if(h){const im=document.createElement('img');im.className='heroimg';im.src=IMG.palco;im.alt='A Tauane cantando no palco ao lado da fada Jujuba';h.replaceWith(im)}}if(d&&d.stars>st.stars)st.stars=d.stars;drawStars();drawRep();
  $('repClr').onclick=()=>{st.miss={};save();drawRep()};
