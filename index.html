@@ -110,8 +110,10 @@ h2{text-shadow:0 0 18px #ff6fae66}
 </style>
 <header class="top">
   <b>O palco da Tauane</b>
+  <div class="lv"><b id="lvName">Leitora iniciante</b><span class="bar"><i id="lvBar"></i></span></div>
   <div class="stars" aria-live="polite"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z" fill="#ffd34d"/></svg><span id="starCount">0</span> estrelas</div>
 </header>
+<div class="quest band" style="padding-block:10px"><div class="wrap qrow"><div class="qbox"><span id="dayTxt">Missão de hoje</span><span class="bar"><i id="dayBar"></i></span></div><div class="qbox" id="prize" hidden><span id="pzTxt"></span><span class="bar gold"><i id="pzBar"></i></span></div><p class="small" id="lvNext" style="margin:0"></p></div></div>
 
 <section class="band" style="background:var(--deep);padding-top:8px">
 <div class="wrap hero">
@@ -316,6 +318,15 @@ h2{font-size:clamp(28px,4vw,40px);margin-bottom:16px}
 .st{aspect-ratio:1;border-radius:22px;background:var(--panel);display:grid;place-items:center;font-size:44px;border:3px dashed #6b2a7c}
 .st.got{border:3px solid var(--gold);background:#521a60}
 .st.lock{font-size:15px;color:var(--soft);font-weight:800}
+.lv{display:grid;gap:3px;min-width:120px;flex:1;max-width:280px}.lv b{font-family:var(--title);font-size:15px;color:var(--gold);line-height:1.1}
+.bar{display:block;height:10px;border-radius:9px;background:#3d1449;overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#ff6fae,#ffd34d);transition:width .4s}.bar.gold i{background:linear-gradient(90deg,#ffd34d,#fff3a0)}
+.quest{background:#1c0622}.qbox[hidden]{display:none!important}.qrow{display:flex;gap:10px 20px;flex-wrap:wrap;align-items:center}.qbox{display:grid;gap:4px;min-width:220px;flex:1;font-weight:800;font-size:15px}
+.colT{font-size:20px;margin:18px 0 10px;color:var(--gold)}.colT span{font-size:14px;color:var(--soft);font-family:'Nunito',sans-serif}
+.st{display:grid!important;place-items:center;align-content:center;gap:2px}.st span{font-size:40px;line-height:1}.st small{font-size:12px;font-weight:800;color:var(--soft);text-align:center;padding:0 4px}
+.st.shiny{background:linear-gradient(160deg,#fff3a0,#ffbf1f)!important;border-color:#fff!important}.st.shiny small{color:#5c1d6d}
+.pop{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:#0009;padding:20px}.pop[hidden]{display:none}
+.popc{background:linear-gradient(180deg,#62237a,#2f0d39);border-radius:30px;padding:26px 24px;text-align:center;display:grid;gap:10px;justify-items:center;max-width:340px;box-shadow:0 0 0 4px var(--gold),0 0 60px #ffd34d88}
+.popc.shiny{background:linear-gradient(180deg,#fff3a0,#ffbf1f);color:#2a0b33}.pope{font-size:96px;line-height:1;animation:bob 1.6s ease-in-out infinite}.popc b{font-family:var(--title);font-size:28px;line-height:1.1}.popc p{margin:0}
 .boom{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
 .boom i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall 1.6s ease-in forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
@@ -323,13 +334,14 @@ h2{font-size:clamp(28px,4vw,40px);margin-bottom:16px}
 <section class="band" style="background:var(--deep)">
 <div class="wrap">
   <h2>Álbum de figurinhas</h2>
-  <p class="small" style="margin-bottom:16px">A cada 3 estrelas, uma figurinha nova aparece aqui.</p>
-  <div class="album" id="album"></div>
+  <p class="small" style="margin-bottom:6px">A cada 3 estrelas, uma figurinha nova. Depois de completar o álbum, vêm as figurinhas brilhantes, a cada 5 estrelas.</p>
+  <p class="small" id="albumInfo" style="margin-bottom:12px"></p>
+  <div id="album"></div>
 </div>
 </section>
 
 <style>
-.prof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.prof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 @media(max-width:800px){.prof{grid-template-columns:1fr}}
 .prof h3{font-size:22px;color:var(--gold);margin-bottom:6px}
 .prof p{margin:0;color:var(--soft)}
@@ -353,6 +365,10 @@ footer{padding:18px max(4vw,16px);color:var(--soft);font-size:14px;text-align:ce
       <div class="row" style="justify-content:flex-start;margin-top:10px"><button class="chip" data-vf="1">Voz de fada</button><button class="chip" data-vf="0">Voz normal</button><button class="btn" id="vtest" style="min-height:44px">Testar</button></div>
       <p class="small" style="margin-top:10px">Vozes mais bonitas: no tablet Android, use o Chrome e a voz Google português. No iPad, baixe a voz Luciana (melhorada) em Ajustes › Acessibilidade › Conteúdo Falado › Vozes.</p></div>
     <div><h3>Jogue ao lado dela</h3><p>De 10 a 15 minutos por dia bastam. Comece pelas Palmas e pelo Karaokê, que são os mais fáceis, e deixe o Ouça e escolha para quando ela estiver confiante.</p></div>
+    <div><h3>Prêmio combinado</h3><p>Combine com ela um prêmio de verdade (um passeio, um livro, escolher a brincadeira) e a meta de estrelas. Aparece no topo do site.</p>
+      <label for="pzIn" class="small" style="display:block;margin-top:10px">Prêmio</label><input id="pzIn" type="text" placeholder="Ex.: tomar um açaí juntas" style="width:100%;font-size:16px;min-height:44px;border-radius:12px;background:var(--deep);color:var(--ink);border:2px solid #5c1d6d;padding:6px 10px">
+      <label for="pzMeta" class="small" style="display:block;margin-top:8px">Meta de estrelas (total)</label><input id="pzMeta" type="number" min="1" style="width:100%;font-size:16px;min-height:44px;border-radius:12px;background:var(--deep);color:var(--ink);border:2px solid #5c1d6d;padding:6px 10px">
+      <div class="row" style="justify-content:flex-start;margin-top:10px"><button class="btn" id="pzSave" style="min-height:44px">Salvar prêmio</button><button class="btn alt" id="pzDel" style="min-height:44px">Tirar prêmio</button></div></div>
     <div><h3>Erro não tira estrela</h3><p>Quando ela erra, o jogo mostra a resposta com calma e deixa tentar de novo. Comemore o esforço: "você foi devagar e conseguiu".</p></div>
   </div>
 </div>
@@ -370,6 +386,7 @@ footer{padding:18px max(4vw,16px);color:var(--soft);font-size:14px;text-align:ce
 <footer>Feito com carinho para a Tauane. A fada Jujuba é uma personagem criada para este site.</footer>
 
 <div class="boom" id="boom"></div>
+<div class="pop" id="pop" hidden></div>
 
 <script>
 {
@@ -411,10 +428,35 @@ const WORDS=[
  {w:'OVO',s:['O','VO'],e:'🥚'},{w:'CAFÉ',s:['CA','FÉ'],e:'☕'},{w:'BOLACHA',s:['BO','LA','CHA'],e:'🍪'},{w:'PROFESSORA',s:['PRO','FES','SO','RA'],e:'👩‍🏫'},
  {w:'BANHO',s:['BA','NHO'],e:'🛁'},{w:'GELO',s:['GE','LO'],e:'🧊'},{w:'CHAVEIRO',s:['CHA','VEI','RO'],e:'🔑'}
 ];
+const MORE=[
+['ABACATE','A BA CA TE','🥑'],['JABUTI','JA BU TI','🐢'],['PAPAGAIO','PA PA GAI O','🦜'],['ARARA','A RA RA','🦜'],['BOTO','BO TO','🐬'],['GOLFINHO','GOL FI NHO','🐬'],
+['BALEIA','BA LEI A','🐋'],['TUBARÃO','TU BA RÃO','🦈'],['POLVO','POL VO','🐙'],['CARANGUEJO','CA RAN GUE JO','🦀'],['CAMARÃO','CA MA RÃO','🦐'],['ARANHA','A RA NHA','🕷️'],
+['FORMIGA','FOR MI GA','🐜'],['JOANINHA','JO A NI NHA','🐞'],['CARACOL','CA RA COL','🐌'],['LEÃO','LE ÃO','🦁'],['TIGRE','TI GRE','🐯'],['URSO','UR SO','🐻'],['PANDA','PAN DA','🐼'],
+['COELHO','CO E LHO','🐰'],['RATO','RA TO','🐭'],['ESQUILO','ES QUI LO','🐿️'],['MORCEGO','MOR CE GO','🦇'],['LOBO','LO BO','🐺'],['RAPOSA','RA PO SA','🦊'],['VEADO','VE A DO','🦌'],
+['ELEFANTE','E LE FAN TE','🐘'],['HIPOPÓTAMO','HI PO PÓ TA MO','🦛'],['CANGURU','CAN GU RU','🦘'],['PINGUIM','PIN GUIM','🐧'],['PERU','PE RU','🦃'],['PAVÃO','PA VÃO','🦚'],
+['FLAMINGO','FLA MIN GO','🦩'],['DRAGÃO','DRA GÃO','🐉'],['UNICÓRNIO','U NI CÓR NIO','🦄'],['DINOSSAURO','DI NOS SAU RO','🦕'],['TUCANO','TU CA NO','🦜'],
+['MAÇÃ','MA ÇÃ','🍎'],['PERA','PE RA','🍐'],['UVA','U VA','🍇'],['LIMÃO','LI MÃO','🍋'],['LARANJA','LA RAN JA','🍊'],['MORANGO','MO RAN GO','🍓'],['CEREJA','CE RE JA','🍒'],
+['MELANCIA','ME LAN CI A','🍉'],['COCO','CO CO','🥥'],['MILHO','MI LHO','🌽'],['BATATA','BA TA TA','🥔'],['CEBOLA','CE BO LA','🧅'],['PIMENTA','PI MEN TA','🌶️'],['PEPINO','PE PI NO','🥒'],
+['DOCE','DO CE','🍬'],['SOPA','SO PA','🍲'],['MACARRÃO','MA CAR RÃO','🍝'],['SALADA','SA LA DA','🥗'],['PASTEL','PAS TEL','🥟'],['BOLSA','BOL SA','👜'],['LÂMPADA','LÂM PA DA','💡'],
+['VELA','VE LA','🕯️'],['ESCADA','ES CA DA','🪜'],['ESPELHO','ES PE LHO','🪞'],['BALÃO','BA LÃO','🎈'],['PIPA','PI PA','🪁'],['ROBÔ','RO BÔ','🤖'],['FOGUETE','FO GUE TE','🚀'],
+['AVIÃO','A VI ÃO','✈️'],['NAVIO','NA VI O','🚢'],['CANOA','CA NO A','🛶'],['CAMINHÃO','CA MI NHÃO','🚚'],['ENVELOPE','EN VE LO PE','✉️'],['RÉGUA','RÉ GUA','📏'],['QUADRO','QUA DRO','🖼️'],
+['TAMBOR','TAM BOR','🥁'],['GUITARRA','GUI TAR RA','🎸'],['VIOLINO','VI O LI NO','🎻'],['PIANO','PI A NO','🎹'],['TROMPETE','TROM PE TE','🎺'],['MICROFONE','MI CRO FO NE','🎤'],
+['ANEL','A NEL','💍'],['DIAMANTE','DI A MAN TE','💎'],['TELEFONE','TE LE FO NE','☎️'],['SOMBRINHA','SOM BRI NHA','☂️'],['MALA','MA LA','🧳'],['LUVA','LU VA','🧤'],['MEIA','MEI A','🧦'],
+['VESTIDO','VES TI DO','👗'],['CASACO','CA SA CO','🧥'],['GRAVATA','GRA VA TA','👔'],['BOTA','BO TA','👢'],['NUVEM','NU VEM','☁️'],['NEVE','NE VE','❄️'],['RAIO','RAI O','⚡'],['FOGO','FO GO','🔥'],
+['ÁRVORE','ÁR VO RE','🌳'],['FOLHA','FO LHA','🍃'],['ROSA','RO SA','🌹'],['GIRASSOL','GI RAS SOL','🌻'],['CACTO','CAC TO','🌵'],['COGUMELO','CO GU ME LO','🍄'],['MONTANHA','MON TA NHA','⛰️'],
+['VULCÃO','VUL CÃO','🌋'],['ILHA','I LHA','🏝️'],['ONDA','ON DA','🌊'],['TERRA','TER RA','🌎'],['CASTELO','CAS TE LO','🏰'],['IGREJA','I GRE JA','⛪'],['HOSPITAL','HOS PI TAL','🏥'],
+['CIRCO','CIR CO','🎪'],['PALHAÇO','PA LHA ÇO','🤡'],['PRINCESA','PRIN CE SA','👸'],['FADA','FA DA','🧚'],['SEREIA','SE REI A','🧜‍♀️'],['BRUXA','BRU XA','🧙‍♀️'],['BEBÊ','BE BÊ','👶'],
+['BOMBEIRO','BOM BEI RO','🧑‍🚒'],['OLHO','O LHO','👁️'],['NARIZ','NA RIZ','👃'],['BOCA','BO CA','👄'],['ORELHA','O RE LHA','👂'],['CORAÇÃO','CO RA ÇÃO','❤️'],['FUTEBOL','FU TE BOL','⚽'],
+['PATINETE','PA TI NE TE','🛴'],['MEDALHA','ME DA LHA','🏅'],['TROFÉU','TRO FÉU','🏆'],['BANDEIRA','BAN DEI RA','🚩'],['UNHA','U NHA','💅'],['ÍMÃ','Í MÃ','🧲'],['PINCEL','PIN CEL','🖌️'],
+['MARTELO','MAR TE LO','🔨'],['PANELA','PA NE LA','🥘'],['XÍCARA','XÍ CA RA','☕'],['GARRAFA','GAR RA FA','🍾'],['SACOLA','SA CO LA','🛍️'],['CARTEIRA','CAR TEI RA','👛'],['TOMADA','TO MA DA','🔌']];
+{const have=new Set(WORDS.map(x=>x.w));for(const [w,s,e] of MORE){if(!have.has(w)){WORDS.push({w,s:s.split(' '),e});have.add(w)}}}
+
 const decks={},lastOf={};
 const again=(name,w)=>{const d=decks[name];if(d&&!d.slice(-4).includes(w))d.splice(Math.max(0,d.length-3),0,w)};
 const deal=(name,f)=>{let d=decks[name];if(!d||!d.length){d=decks[name]=shuffle(WORDS.filter(f));if(d.length>1&&d[d.length-1]===lastOf[name]){[d[0],d[d.length-1]]=[d[d.length-1],d[0]]}}const w=d.pop();lastOf[name]=w;return w};
-const PAIRS=[['PATO','PRATO'],['FACA','VACA'],['PORTA','POTA'],['CARTA','CATA'],['BOTA','BROTA'],['TREM','TEM'],['FLOR','FOR'],['PATO','BATO'],['DADO','TATO'],['BLUSA','BUSA'],['GATO','CATO'],['BARCO','BACO']];
+const PAIRS=[['PATO','BATO'],['FACA','VACA'],['DADO','TATO'],['GATO','CATO'],['GOLA','COLA'],['GALO','CALO'],['GOTA','COTA'],['FALA','VALA'],['FERA','VERA'],['TIA','DIA'],['TELA','DELA'],['BICO','PICO'],['BALA','PALA'],['BOLO','POLO'],['ZELO','SELO'],['CASA','CAÇA'],['ROSA','ROÇA'],['DEDO','TETO'],['TOCA','DOCA'],['FIO','VIO'],
+ ['PORTA','POTA'],['CARTA','CATA'],['BARCO','BACO'],['CORPO','COPO'],['PASTA','PATA'],['CESTA','SETA'],['MARCA','MACA'],['POLVO','POVO'],['CALMA','CAMA'],['FESTA','FETA'],['BALDE','BADE'],['FORMA','FOMA'],['PERTO','PETO'],['TORTA','TOTA'],
+ ['PATO','PRATO'],['BOTA','BROTA'],['TREM','TEM'],['FLOR','FOR'],['BLUSA','BUSA'],['FRITA','FITA'],['CRAVO','CAVO'],['GRATO','GATO'],['PLACA','PACA'],['BRAÇO','BAÇO'],['TROCA','TOCA'],['CLARO','CARO'],['FLECHA','FECHA'],['PRAIA','PAIA'],['GRILO','GILO'],['BRINCO','BINCO']];
 const LET={A:[['ABELHA','🐝'],['AVIÃO','✈️'],['ABACAXI','🍍'],['ANEL','💍'],['ÁRVORE','🌳']],
  B:[['BOLA','⚽'],['BANANA','🍌'],['BARCO','⛵'],['BOLO','🎂'],['BALÃO','🎈']],
  P:[['PATO','🦆'],['PEIXE','🐟'],['PIPOCA','🍿'],['PÃO','🍞'],['PIRULITO','🍭']],
@@ -427,6 +469,17 @@ const LET={A:[['ABELHA','🐝'],['AVIÃO','✈️'],['ABACAXI','🍍'],['ANEL','
  M:[['MACACO','🐒'],['MAÇÃ','🍎'],['MELANCIA','🍉'],['MOTO','🏍️'],['MÚSICA','🎵']],
  S:[['SAPO','🐸'],['SOL','☀️'],['SORVETE','🍦'],['SAPATO','👟'],['SEREIA','🧜‍♀️']],
  R:[['RATO','🐭'],['RELÓGIO','⌚'],['ROSA','🌹'],['RAPOSA','🦊'],['REI','🤴']]};
+Object.assign(LET,{L:[['LEÃO','🦁'],['LUA','🌙'],['LIMÃO','🍋'],['LÁPIS','✏️'],['LOBO','🐺']],
+ N:[['NAVIO','🚢'],['NUVEM','☁️'],['NARIZ','👃'],['NEVE','❄️'],['NOVELO','🧶']],
+ J:[['JACARÉ','🐊'],['JANELA','🪟'],['JOANINHA','🐞'],['JABUTI','🐢'],['JOIA','💍']],
+ E:[['ELEFANTE','🐘'],['ESTRELA','⭐'],['ESCOLA','🏫'],['ESCOVA','🪥'],['ENVELOPE','✉️']],
+ O:[['OVO','🥚'],['OVELHA','🐑'],['OLHO','👁️'],['ORELHA','👂'],['ÔNIBUS','🚌']],
+ U:[['UVA','🍇'],['URSO','🐻'],['UNICÓRNIO','🦄'],['UNHA','💅'],['URUBU','🐦‍⬛']],
+ I:[['IGREJA','⛪'],['ILHA','🏝️'],['ÍMÃ','🧲'],['IOIÔ','🪀'],['IGUANA','🦎']]});
+LET.B.push(['BALEIA','🐋'],['BOTA','👢'],['BONECA','🪆']);LET.P.push(['PIANO','🎹'],['PERA','🍐'],['PANDA','🐼']);LET.F.push(['FORMIGA','🐜'],['FOLHA','🍃'],['FLAMINGO','🦩']);
+LET.V.push(['VESTIDO','👗'],['VIOLINO','🎻'],['VEADO','🦌']);LET.T.push(['TIGRE','🐯'],['TUBARÃO','🦈'],['TAMBOR','🥁']);LET.D.push(['DRAGÃO','🐉'],['DEDO','☝️'],['DOMINÓ','🁫']);
+LET.C.push(['CAMELO','🐫'],['COCO','🥥'],['CANOA','🛶']);LET.G.push(['GARRAFA','🍾'],['GUITARRA','🎸'],['GOLFINHO','🐬']);LET.M.push(['MORANGO','🍓'],['MILHO','🌽'],['MEIA','🧦']);
+LET.S.push(['SOPA','🍲'],['SALADA','🥗'],['SINO','🔔']);LET.R.push(['ROBÔ','🤖'],['RÉGUA','📏'],['RAIO','⚡']);LET.A.push(['ARANHA','🕷️'],['ARARA','🦜'],['ANJO','👼']);
 const TWIN={P:'B',B:'P',F:'V',V:'F',T:'D',D:'T',C:'G',G:'C'};
 const TEXT=['A TAUANE MORA EM BELÉM.','ELA AMA AÇAÍ.','A TAUANE CANTA NO PALCO.','ELA DANÇA COM A FADA JUJUBA.','TODO MUNDO BATE PALMA!'];
 const SV=(inner,bg='url(#kSky)')=>`<svg viewBox="0 0 400 240" role="img"><rect width="400" height="240" fill="${bg}"/>${inner}</svg>`;
@@ -618,7 +671,15 @@ const STORIES=[
  {g:'Lendas do Pará',n:'longa',t:'O carimbó',p:'carimbo',s:['O CARIMBÓ É UMA DANÇA ALEGRE DO PARÁ.','ELE MISTURA O JEITO DOS POVOS INDÍGENAS, AFRICANOS E PORTUGUESES.','O TAMBOR PRINCIPAL SE CHAMA CURIMBÓ.','ELE É FEITO DE UM TRONCO DE ÁRVORE OCO, COBERTO DE COURO.','O TOCADOR SENTA EM CIMA DO TAMBOR E BATE COM AS MÃOS: TUM, TUM, TUM!','JUNTO COM O TAMBOR, TOCAM MARACÁ, BANJO, FLAUTA E RECO-RECO.','AS DANÇARINAS USAM SAIAS BEM RODADAS E COLORIDAS.','ELAS DANÇAM DESCALÇAS, GIRAM, GIRAM, E A SAIA ABRE COMO UMA FLOR.','NO FIM, TODO MUNDO ENTRA NA RODA DO CARIMBÓ!']},
  {g:'Lendas do Pará',n:'longa',t:'A vitória-régia',p:'vitoria',s:['NAIÁ ERA UMA MENINA QUE AMAVA A LUA.','TODA NOITE, ELA OLHAVA PARA O CÉU.','ELA QUERIA MUITO TOCAR NA LUA.','UMA NOITE, NAIÁ VIU A LUA DENTRO DO LAGO.','ENTÃO ELA PULOU NA ÁGUA PARA PEGAR A LUA.','A LUA FICOU COMOVIDA E FEZ DE NAIÁ UMA FLOR.','ASSIM NASCEU A VITÓRIA-RÉGIA, A ESTRELA DAS ÁGUAS.']}
 ];
-const STICK=['🌸','🎤','⭐','🫐','💖','🦋','👑','🎵','🌈','🐟','🍫','💃'];
+const COLS=[
+ ['Bichos da Amazônia',[['🦜','Arara'],['🐒','Macaco'],['🐊','Jacaré'],['🦥','Bicho-preguiça'],['🐢','Jabuti'],['🐸','Sapo'],['🦋','Borboleta'],['🐟','Peixe'],['🐍','Cobra'],['🐆','Onça'],['🐬','Boto'],['🦩','Flamingo']]],
+ ['Comidinhas do Pará',[['🫐','Açaí'],['🥭','Manga'],['🍌','Banana'],['🍍','Abacaxi'],['🥥','Coco'],['🍫','Chocolate'],['🍦','Sorvete'],['🧁','Bolinho'],['🍓','Morango'],['🍉','Melancia'],['🥞','Tapioca'],['🍿','Pipoca']]],
+ ['Palco e música',[['🎤','Microfone'],['🎸','Guitarra'],['🥁','Tambor'],['🎹','Teclado'],['🎺','Trompete'],['🎻','Violino'],['🎧','Fone'],['🎵','Nota musical'],['🎶','Melodia'],['💃','Dançarina'],['🪩','Globo de luz'],['⭐','Estrela']]],
+ ['Magia da fada Jujuba',[['🧚','Fada'],['🌟','Estrela brilhante'],['✨','Brilhos'],['🌈','Arco-íris'],['🦄','Unicórnio'],['👑','Coroa'],['💎','Diamante'],['🔮','Bola mágica'],['🪄','Varinha'],['🌙','Lua'],['☀️','Sol'],['💖','Coração']]],
+ ['Natureza',[['🌸','Flor de cerejeira'],['🌺','Hibisco'],['🌻','Girassol'],['🌷','Tulipa'],['🍀','Trevo'],['🌴','Palmeira'],['🌵','Cacto'],['🍄','Cogumelo'],['🌊','Onda'],['⛅','Nuvem'],['🌋','Vulcão'],['🔥','Fogo']]]];
+const STK=COLS.flatMap(([c,l])=>l.map(([e,n])=>({e,n,c})));
+const LEVELS=[[0,'Leitora iniciante'],[25,'Leitora curiosa'],[50,'Caçadora de sílabas'],[75,'Detetive das letras'],[100,'Estrela da leitura'],[125,'Fada das palavras'],[150,'Rainha do karaokê'],[180,'Guardiã das histórias'],[220,'Mestra das sílabas'],[270,'Super leitora'],[330,'Lenda do Pará'],[400,'Fada madrinha da leitura']];
+const GOAL=10;
 const YES=['Muito bem, Tauane!','Isso mesmo!','Acertou!','Boa! Leu com calma e acertou.','Certinho!'];
 const NO=['Quase! Vamos ouvir de novo?','Olha de novo, devagarinho.','Tudo bem errar. Tenta mais uma vez!'];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -626,9 +687,10 @@ const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.f
 
 let st={stars:0,game:0};
 try{const s=JSON.parse(localStorage.getItem('ingridh')||'{}');if(s.stars)st.stars=s.stars}catch(e){}
-st.miss={};
+st.miss={};st.day=null;
+try{const s=JSON.parse(localStorage.getItem('ingridh')||'{}');if(s.day)st.day=s.day}catch(e){}
 try{const s=JSON.parse(localStorage.getItem('ingridh')||'{}');if(s.miss)st.miss=s.miss}catch(e){}
-const save=()=>{try{localStorage.setItem('ingridh',JSON.stringify({stars:st.stars,miss:st.miss}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('ingridh',JSON.stringify({stars:st.stars,miss:st.miss,day:st.day}))}catch(e){}};
 const miss=k=>{st.miss[k]=(st.miss[k]||0)+1;save();drawRep()};
 const wpick=(a,key)=>{const w=a.map(x=>1+3*(st.miss[key(x)]||0));let r=Math.random()*w.reduce((x,y)=>x+y,0);for(let i=0;i<a.length;i++){if((r-=w[i])<0)return a[i]}return a[a.length-1]};
 const CAT={
@@ -681,12 +743,32 @@ const readLine=(ws,rate=.95)=>new Promise(r=>{
   u.onend=end;u.onerror=end;speechSynthesis.speak(u);setTimeout(end,2000+txt.length*160)}catch(e){fake();setTimeout(end,txt.length*90)}});
 const say=(t,rate)=>{try{speechSynthesis.cancel()}catch(e){};return sayP(t,rate)};
 
+const got=n=>Math.min(STK.length,Math.floor(n/3)),shiny=n=>Math.min(STK.length,Math.max(0,Math.floor((n-STK.length*3)/5)));
+const lvl=n=>{let k=0;LEVELS.forEach((l,i)=>{if(n>=l[0])k=i});return k};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+let PR={txt:'',meta:0};try{Object.assign(PR,JSON.parse(localStorage.getItem('tauane-premio')||'{}'))}catch(e){}
+const savePR=()=>{try{localStorage.setItem('tauane-premio',JSON.stringify(PR))}catch(e){}};
 const drawStars=()=>{$('starCount').textContent=st.stars;
- const got=Math.floor(st.stars/3);
- $('album').innerHTML=STICK.map((s,i)=>i<got?`<div class="st got">${s}</div>`:`<div class="st lock">${(i+1)*3} ★</div>`).join('')};
+ const k=lvl(st.stars),a=LEVELS[k][0],b=LEVELS[k+1]?LEVELS[k+1][0]:a;
+ $('lvName').textContent=LEVELS[k][1];$('lvBar').style.width=(b>a?Math.round((st.stars-a)/(b-a)*100):100)+'%';
+ $('lvNext').textContent=LEVELS[k+1]?`Faltam ${b-st.stars} estrelas para: ${LEVELS[k+1][1]}`:'Nível máximo!';
+ if(!st.day||st.day.d!==today())st.day={d:today(),n:0};
+ $('dayTxt').textContent=st.day.n>=GOAL?'Missão de hoje cumprida!':`Missão de hoje: ${st.day.n} de ${GOAL} estrelas`;$('dayBar').style.width=Math.min(100,st.day.n/GOAL*100)+'%';
+ const pz=$('prize');if(PR.txt&&PR.meta>0){pz.hidden=false;const f=PR.meta-st.stars;$('pzTxt').textContent=f>0?`Prêmio combinado: ${PR.txt}. Faltam ${f} estrelas!`:`Você conseguiu o prêmio: ${PR.txt}! Mostre para a professora.`;$('pzBar').style.width=Math.min(100,st.stars/PR.meta*100)+'%'}else pz.hidden=true;
+ const G1=got(st.stars),S1=shiny(st.stars);
+ $('albumInfo').textContent=G1<STK.length?`${G1} de ${STK.length} figurinhas. A próxima chega com ${(G1+1)*3} estrelas.`:`Álbum completo! Agora você ganha figurinhas brilhantes: ${S1} de ${STK.length}. A próxima chega com ${STK.length*3+(S1+1)*5} estrelas.`;
+ $('album').innerHTML=COLS.map(([c,l],ci)=>`<h3 class="colT">${c} <span>${l.filter((_,i)=>ci*12+i<G1).length}/${l.length}</span></h3><div class="album">${l.map(([e,n],i)=>{const x=ci*12+i;return x<G1?`<div class="st got ${x<S1?'shiny':''}"><span>${e}</span><small>${n}</small></div>`:`<div class="st lock"><span>?</span><small>${(x+1)*3} ★</small></div>`}).join('')}</div>`).join('')};
+const showPrize=(t,sub,e,sp)=>{const o=$('pop');o.innerHTML=`<div class="popc ${sp?'shiny':''}"><div class="pope">${e}</div><b>${t}</b><p>${sub}</p><button class="btn gold" id="popOk">Guardar no álbum</button></div>`;o.hidden=false;$('popOk').onclick=()=>{o.hidden=true}};
 const boom=()=>{const c=['#ff6fae','#ffd34d','#7ccf6b','#fff'];$('boom').innerHTML=Array.from({length:40},()=>`<i style="left:${Math.random()*100}%;background:${pick(c)};animation-delay:${Math.random()*.5}s"></i>`).join('');setTimeout(()=>$('boom').innerHTML='',2300)};
-const win=()=>{const before=Math.floor(st.stars/3);st.stars++;save();drawStars();
- if(Math.floor(st.stars/3)>before){boom();setTimeout(()=>say('Você ganhou uma figurinha nova!'),1200)}};
+const win=()=>{const b0=got(st.stars),s0=shiny(st.stars),l0=lvl(st.stars);if(!st.day||st.day.d!==today())st.day={d:today(),n:0};const d0=st.day.n;
+ st.stars++;st.day.n++;save();drawStars();
+ let t=null;
+ if(lvl(st.stars)>l0)t=['Subiu de nível!',`Agora você é: ${LEVELS[lvl(st.stars)][1]}`,'🏆',false];
+ else if(got(st.stars)>b0){const k=STK[got(st.stars)-1];t=[`Figurinha nova: ${k.n}!`,`Coleção ${k.c}`,k.e,false]}
+ else if(shiny(st.stars)>s0){const k=STK[shiny(st.stars)-1];t=[`Figurinha brilhante: ${k.n}!`,'Uma versão dourada e rara',k.e,true]}
+ else if(d0<GOAL&&st.day.n>=GOAL)t=['Missão de hoje cumprida!',`${GOAL} estrelas hoje. Que orgulho!`,'🎯',false];
+ if(PR.meta>0&&st.stars===PR.meta)t=['Prêmio conquistado!',PR.txt,'🎁',true];
+ if(t){boom();setTimeout(()=>{showPrize(...t);say(t[0]+' '+t[1])},900)}};
 const msg=t=>{const m=document.querySelector('.msg');if(m)m.textContent=t};
 const cheer=t=>{msg(t);setTimeout(()=>sayP(t.replace(/!/g,'!'),.95),50)};
 
@@ -889,6 +971,9 @@ const start0=()=>{drawVoice();
  document.querySelectorAll('[data-vf]').forEach(b=>b.onclick=()=>{VS.fairy=b.dataset.vf==='1';saveVS();drawVoice();say('Oi, Tauane! Vamos ler juntas?')});
  $('vtest').onclick=()=>say('Oi, Tauane! Vamos ler juntas?')};
 const start=d=>{start0();
+ $('pzIn').value=PR.txt||'';$('pzMeta').value=PR.meta||st.stars+50;
+ $('pzSave').onclick=()=>{PR.txt=$('pzIn').value.trim();PR.meta=Math.max(st.stars+1,parseInt($('pzMeta').value)||0);$('pzMeta').value=PR.meta;savePR();drawStars()};
+ $('pzDel').onclick=()=>{PR={txt:'',meta:0};$('pzIn').value='';savePR();drawStars()};
  document.querySelectorAll('#menu button').forEach(()=>{});
  if(IMG.palco){const h=document.querySelector('.hero svg');if(h){const im=document.createElement('img');im.className='heroimg';im.src=IMG.palco;im.alt='A Tauane cantando no palco ao lado da fada Jujuba';h.replaceWith(im)}}if(d&&d.stars>st.stars)st.stars=d.stars;drawStars();drawRep();
  $('repClr').onclick=()=>{st.miss={};save();drawRep()};
