@@ -19,7 +19,8 @@ button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
 .band{padding-block:clamp(24px,4vw,56px);padding-inline:max(4vw,16px)}
 .wrap{max-width:1100px;margin:0 auto}
 body{background:radial-gradient(900px 500px at 10% -5%,#ff4f9a40,transparent 60%),radial-gradient(800px 500px at 95% 5%,#9b5cff40,transparent 60%),radial-gradient(1.5px 1.5px at 12% 22%,#fff9,transparent),radial-gradient(1.5px 1.5px at 72% 12%,#fff9,transparent),radial-gradient(2px 2px at 88% 40%,#ffd34dcc,transparent),radial-gradient(1.5px 1.5px at 33% 48%,#fff8,transparent),radial-gradient(2px 2px at 55% 70%,#ffd34daa,transparent),#22082b}
-.top{background:#1c0622cc!important;position:sticky;top:0;z-index:5;border-bottom:1px solid #ff6fae33}
+.top{background:#1c0622!important;position:sticky;top:0;z-index:5;border-bottom:1px solid #ff6fae33;box-shadow:0 6px 18px #0008;padding-block:8px!important}
+@media(max-width:600px){.top b{font-size:18px!important}.stars{font-size:16px!important;padding:4px 12px 4px 6px!important}.stars svg{width:22px!important;height:22px!important}}
 h1{text-shadow:0 0 28px #ff6fae99,0 3px 0 #5c1d6d}
 h2{text-shadow:0 0 18px #ff6fae66}
 .menu button{background:linear-gradient(180deg,#62237a,#3d1449)!important;border-radius:26px;box-shadow:0 7px 0 #1f0727,0 14px 30px #0007,inset 0 2px 0 #ffffff26}
@@ -254,6 +255,10 @@ h2{font-size:clamp(28px,4vw,40px);margin-bottom:16px}
 .slots{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .slot{font-family:var(--read);font-weight:700;font-size:clamp(30px,6vw,44px);min-width:96px;min-height:70px;border:3px dashed var(--soft);border-radius:18px;display:grid;place-items:center;padding:0 14px}
 .slot.on{border-style:solid;border-color:var(--pink);background:#521a60}
+.slot.cur{border-color:var(--gold);box-shadow:0 0 16px #ffd34d66}
+.tile.hint{outline:4px solid #fff;animation:hint 1s ease-in-out infinite}
+@keyframes hint{50%{transform:scale(1.08)}}
+.choice:disabled,.fig:disabled{opacity:.55}
 .choice{font-family:var(--read);font-weight:700;font-size:clamp(36px,8vw,60px);background:var(--deep);border:4px solid #5c1d6d;padding:10px 28px;min-width:200px;letter-spacing:.04em}
 .choice.ok{border-color:var(--leaf);background:#24452a}
 .choice b{color:var(--pink)}
@@ -704,25 +709,38 @@ function palmas(){g={w:deal('palmas',()=>true),taps:0};
 /* 1 Monte */
 function monte(){const tc=train&&CAT[train].f?train:null;const w=tc?deal('treino-'+tc,x=>x.s.length>1&&CAT[tc].f(x)):deal('monte',x=>x.s.length>1);
  let order;do{order=shuffle(w.s.map((_,i)=>i))}while(order.every((v,i)=>v===i));
- g={w,order,picked:[]};
- G.innerHTML=`${tc?`<div class="train"><span>Treino: ${CAT[tc].t.toLowerCase()}</span><button class="chip" id="untrain">Sair do treino</button></div>`:''}<div class="pic">${w.e}</div>
- <div class="row"><button class="btn alt" id="hear">Ouvir a palavra</button></div>
- <div class="slots" id="slots"></div><div class="tiles" id="tiles"></div>
- <div class="row"><button class="btn alt" id="clr">Apagar</button><button class="btn alt" id="nx">Outra palavra</button></div>
- <div class="msg">Toque nas sílabas na ordem certa</div>`;
- const draw=()=>{$('slots').innerHTML=w.s.map((_,i)=>{const p=g.picked[i];return `<div class="slot ${p!=null?'on':''}">${p!=null?w.s[p]:''}</div>`}).join('');
-  $('tiles').innerHTML=g.order.map(i=>`<button class="tile" data-i="${i}" ${g.picked.includes(i)?'disabled':''}>${w.s[i]}</button>`).join('')};
- draw();
- $('tiles').onclick=e=>{const b=e.target.closest('.tile');if(!b||b.disabled)return;const i=+b.dataset.i;g.picked.push(i);say(w.s[i],.7);draw();
-  if(g.picked.length===w.s.length){
+ g={w,order,picked:[],taps:0,phase:'palmas',lock:false,errs:0};
+ const head=`${tc?`<div class="train"><span>Treino: ${CAT[tc].t.toLowerCase()}</span><button class="chip" id="untrain">Sair do treino</button></div>`:''}<div class="pic">${w.e}</div>
+ <div class="row"><button class="btn alt" id="hear">Ouvir a palavra</button><button class="btn alt" id="slow">Ouvir devagar</button></div>`;
+ const common=()=>{$('hear').onclick=()=>say(w.w);$('slow').onclick=async()=>{for(const x of w.s)await say(x,.6)};$('nx').onclick=monte;if(tc)$('untrain').onclick=()=>{train=null;monte()}};
+ const palmas=()=>{G.innerHTML=head+`<p class="small">1º passo: bata uma palma em cada pedacinho</p><button class="clap" id="clap">Palma!</button><div class="dots" id="dots"></div>
+  <div class="row"><button class="btn" id="ok">Pronto!</button><button class="btn alt" id="nx">Outra palavra</button></div><div class="msg">Quantos pedacinhos tem essa palavra?</div>`;
+  common();const dots=()=>$('dots').innerHTML='<i></i>'.repeat(g.taps);
+  $('clap').onclick=()=>{if(g.taps<6){g.taps++;dots()}};
+  $('ok').onclick=async()=>{const n=w.s.length;$('ok').disabled=true;
+   if(g.taps===n){msg(`Isso! ${n} pedacinhos. Agora monte!`);await sayP(`Isso! ${n} pedacinhos.`)}
+   else{msg(`São ${n} pedacinhos. Vamos bater juntas:`);g.taps=0;dots();for(const x of w.s){g.taps++;dots();await say(x,.6)}}
+   setTimeout(montar,500)};
+  say(w.w)};
+ const montar=()=>{g.phase='montar';G.innerHTML=head+`<p class="small">2º passo: toque nas sílabas na ordem, uma de cada vez</p>
+  <div class="slots" id="slots"></div><div class="tiles" id="tiles"></div>
+  <div class="row"><button class="btn alt" id="clr">Apagar</button><button class="btn alt" id="nx">Outra palavra</button></div>
+  <div class="msg">Ouça cada sílaba antes de tocar na próxima</div>`;common();
+  const next=()=>g.order.find(i=>i===g.picked.length);
+  const draw=()=>{$('slots').innerHTML=w.s.map((_,i)=>{const p=g.picked[i];return `<div class="slot ${p!=null?'on':''} ${i===g.picked.length?'cur':''}">${p!=null?w.s[p]:''}</div>`}).join('');
+   $('tiles').innerHTML=g.order.map(i=>`<button class="tile ${g.errs>=2&&i===next()?'hint':''}" data-i="${i}" ${g.picked.includes(i)||g.lock?'disabled':''}>${w.s[i]}</button>`).join('')};
+  draw();
+  $('tiles').onclick=async e=>{const b=e.target.closest('.tile');if(!b||b.disabled||g.lock)return;const i=+b.dataset.i;g.picked.push(i);g.lock=true;draw();
+   await say(w.s[i],.75);await new Promise(r=>setTimeout(r,250));g.lock=false;
+   if(g.picked.length<w.s.length){draw();return}
    const word=g.picked.map(i=>w.s[i]).join('');
-   if(word===w.w){const c=pick(YES);msg(c);win();setTimeout(()=>say(w.w).then(()=>sayP(c,.95)),700)}
-   else{msg(pick(NO));if(!g.err){miss('Montar: '+w.w);again('monte',w)}g.err=true;$('slots').classList.add('shake');setTimeout(()=>{$('slots').classList.remove('shake');g.picked=[];draw();say(w.s.join(' ... '),.6)},1300)}}};
- $('hear').onclick=()=>say(w.w);
- $('clr').onclick=()=>{g.picked=[];draw()};
- $('nx').onclick=monte;
- if(tc)$('untrain').onclick=()=>{train=null;monte()};
- say(w.w)}
+   if(word===w.w){draw();const c=pick(YES);msg(c);win();$('slots').querySelectorAll('.slot').forEach(x=>x.classList.add('good'));await say(w.w);sayP(c,1)}
+   else{if(!g.err){miss('Montar: '+w.w);again('monte',w)}g.err=true;g.errs++;
+    const f=g.picked.findIndex((v,k)=>v!==k);g.lock=true;draw();$('slots').children[f].classList.add('bad');$('slots').classList.add('shake');
+    msg('Quase! A parte rosa está fora do lugar. Escuta:');await new Promise(r=>setTimeout(r,500));$('slots').classList.remove('shake');
+    for(const x of w.s)await say(x,.6);g.picked=g.picked.slice(0,f);g.lock=false;draw();msg(g.errs>=2?'A sílaba que brilha é a próxima.':'Continue de onde parou.')}};
+  $('clr').onclick=()=>{g.picked=[];draw()}};
+ palmas()}
 
 /* 2 Ouça e escolha */
 function diff(a,b){const L=a.length>=b.length?a:b,S=L===a?b:a;let i=0;while(i<S.length&&L[i]===S[i])i++;
@@ -734,13 +752,14 @@ function escolha(){const p=wpick(PAIRS,x=>x.join(' / '));const t=pick(p);g={p:sh
  <div class="msg">Qual palavra a fada Jujuba falou?</div>`;
  $('hear').onclick=()=>say(t,.7);
  $('nx').onclick=escolha;
- $('ch').onclick=e=>{const b=e.target.closest('.choice');if(!b)return;
+ const lockCh=v=>[...$('ch').children].forEach(c=>c.disabled=v);
+ $('ch').onclick=e=>{const b=e.target.closest('.choice');if(!b||b.disabled)return;
   if(b.dataset.w===t){b.classList.add('ok');const c=g.tries?'Isso! Olhou de novo e achou!':pick(YES);msg(c);win();say(t).then(()=>sayP(c,.95));setTimeout(escolha,3400)}
   else{if(!g.tries)miss(p.join(' / '));g.tries++;b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);
    const d=diff(g.p[0],g.p[1]);
    [...$('ch').children].forEach(c=>{if(c.dataset.w===d.L)c.innerHTML=[...d.L].map((x,k)=>d.marks[k]?`<b>${x}</b>`:x).join('')});
    msg('Quase! Olha a letrinha rosa. Escuta de novo:');setTimeout(()=>say(t,.6),500)}};
- setTimeout(()=>say(t,.7),300)}
+ lockCh(true);setTimeout(()=>say(t,.7).then(()=>{lockCh(false);msg('Agora leia as duas com calma e escolha.')}),300)}
 
 /* 3 Karaokê */
 let story=0,playTok=0;
@@ -784,12 +803,13 @@ function letra(){const L=wpick(Object.keys(LET),x=>'Letra '+x);
  <div class="msg">Toque nas 2 figuras que começam com ${L}</div>`;
  const intro=()=>say(`Quais figuras começam com a letra ${L}?`);
  $('hear').onclick=intro;$('nx').onclick=letra;
+ const lockF=v=>[...$('figs').children].forEach(c=>c.disabled=v);
  $('figs').onclick=async e=>{const b=e.target.closest('.fig');if(!b||b.classList.contains('ok'))return;const x=g.items[+b.dataset.i];
   if(x[2]){b.classList.add('ok');g.found++;await say(x[0],.7);
    if(g.found===2){cheer(g.err?'Isso! Você olhou de novo e achou!':pick(YES));win();setTimeout(letra,3200)}else msg('Muito bem! Falta uma.')}
   else{b.classList.add('no','shake');setTimeout(()=>b.classList.remove('shake'),400);if(!g.err)miss('Letra '+L);g.err=true;
    msg(`${x[0]} começa com ${x[0][0]}. Procure o ${L}!`);await say(`${x[0]} começa com ${x[0][0]}`,.75)}};
- setTimeout(intro,300)}
+ lockF(true);setTimeout(()=>intro().then(()=>lockF(false)),300)}
 
 /* 5 Ditado */
 function ditado(){const w=deal('ditado',x=>x.w.length<=7);const L=[...w.w];
