@@ -119,9 +119,9 @@ h2{text-shadow:0 0 18px #ff6fae66}
 <div class="wrap hero">
   <div>
     <h1><span>Oi, Tauane!</span>Bem-vinda ao seu palco de leitura</h1>
-    <p>Aqui você joga com sílabas, monta palavras e lê junto com a fada Jujuba. Errar faz parte do show: é só olhar de novo, devagarinho.</p>
+    <p>Aqui você joga com sílabas, monta palavras e lê junto com a fada Mel. Errar faz parte do show: é só olhar de novo, devagarinho.</p>
   </div>
-  <svg viewBox="0 0 560 400" role="img" aria-label="A Tauane, menina de cachos dourados, cantando num palco iluminado ao lado da fada Jujuba, uma frutinha de açaí com asas e varinha">
+  <svg viewBox="0 0 560 400" role="img" aria-label="A Tauane, menina de cachos dourados, cantando num palco iluminado ao lado da fada Mel, uma frutinha de açaí com asas e varinha">
     <defs>
       <radialGradient id="hbg" cx=".5" cy=".2" r=".9"><stop offset="0" stop-color="#6a1f7e"/><stop offset=".6" stop-color="#2e0a3a"/><stop offset="1" stop-color="#16041c"/></radialGradient>
       <linearGradient id="bm1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5fae" stop-opacity=".7"/><stop offset="1" stop-color="#ff5fae" stop-opacity="0"/></linearGradient>
@@ -177,7 +177,7 @@ h2{text-shadow:0 0 18px #ff6fae66}
       <circle cx="236" cy="190" r="12" fill="#ffd34d"/><circle cx="232" cy="186" r="4.5" fill="#fff6c2"/><path d="M226 190h20" stroke="#d9a520" stroke-width="1.5"/>
       <circle cx="250" cy="212" r="10" fill="url(#skin)"/>
     </g>
-    <!-- Fada Jujuba -->
+    <!-- Fada Mel -->
     <g class="bob">
       <ellipse cx="410" cy="352" rx="40" ry="8" fill="#1c0622" opacity=".4"/>
       <path d="M380 150q-60-60-90-14q4 40 78 34z" fill="url(#wing)" stroke="#ffc2dd" stroke-width="2"/>
@@ -229,9 +229,9 @@ h2{font-size:clamp(28px,4vw,40px);margin-bottom:16px}
     <button id="m6" data-g="6"><i>?? ??</i><b>Descubra a palavra</b><small>Raspe cada pedacinho com o dedo e leia</small></button>
     <button id="m0" data-g="0"><i>pa·lo</i><b>Palmas nas sílabas</b><small>Bata uma palma em cada pedacinho</small></button>
     <button id="m1" data-g="1"><i>bo + la</i><b>Monte a palavra</b><small>Coloque as sílabas na ordem</small></button>
-    <button id="m2" data-g="2"><i>pato?</i><b>Ouça e escolha</b><small>Qual palavra a fada Jujuba falou?</small></button>
-    <button id="m5" data-g="5"><i>_ _ _ _</i><b>Ditado da Jujuba</b><small>Ouça a palavra e escreva com as letras</small></button>
-    <button id="m7" data-g="7"><i>vrum!</i><b>Corrida da Jujuba</b><small>Dirija o carrinho e pegue as sílabas certas</small></button>
+    <button id="m2" data-g="2"><i>pato?</i><b>Ouça e escolha</b><small>Qual palavra a fada Mel falou?</small></button>
+    <button id="m5" data-g="5"><i>_ _ _ _</i><b>Ditado da Mel</b><small>Ouça a palavra e escreva com as letras</small></button>
+    <button id="m7" data-g="7"><i>vrum!</i><b>Corrida da Mel</b><small>Dirija o carrinho e pegue as sílabas certas</small></button>
     <button id="m3" data-g="3"><i>lá lá</i><b>Karaokê de histórias</b><small>Ouça, repita e leia sozinha</small></button>
   </div>
 </div>
@@ -368,7 +368,7 @@ footer{padding:18px max(4vw,16px);color:var(--soft);font-size:14px;text-align:ce
 <div class="wrap">
   <h2>Para quem joga junto</h2>
   <div class="prof">
-    <div><h3>Voz da fada Jujuba</h3><p>A voz vem do próprio aparelho, e o site escolhe sozinho a mais natural. Se quiser, troque abaixo e teste.</p>
+    <div><h3>Voz da fada Mel</h3><p>A voz vem do próprio aparelho, e o site escolhe sozinho a mais natural. Se quiser, troque abaixo e teste.</p>
       <label for="vsel" class="small" style="display:block;margin-top:10px">Voz</label>
       <select id="vsel" style="width:100%;font-size:16px;min-height:44px;border-radius:12px;background:var(--deep);color:var(--ink);border:2px solid #5c1d6d;padding:6px"></select>
       <div class="row" style="justify-content:flex-start;margin-top:10px"><button class="chip" data-vf="1">Voz de fada</button><button class="chip" data-vf="0">Voz normal</button><button class="btn" id="vtest" style="min-height:44px">Testar</button></div>
@@ -392,7 +392,7 @@ footer{padding:18px max(4vw,16px);color:var(--soft);font-size:14px;text-align:ce
   <button class="btn alt" id="repClr" style="margin-top:14px">Zerar anotações</button>
 </div>
 </section>
-<footer>Feito com carinho para a Tauane. A fada Jujuba é uma personagem criada para este site.</footer>
+<footer>Feito com carinho para a Tauane. A fada Mel é uma personagem criada para este site.</footer>
 
 <div class="boom" id="boom"></div>
 <div class="pop" id="pop" hidden></div>
@@ -520,7 +520,7 @@ let letDeck=[];const figDeck={};
 const nextLetter=()=>{if(!letDeck.length){letDeck=shuffle(Object.keys(LET))}return letDeck.pop()};
 const twoFigs=L=>{let d=figDeck[L];if(!d||d.length<2){d=figDeck[L]=shuffle(LET[L])}return [d.pop(),d.pop()]};
 
-const TEXT=['A TAUANE MORA EM BELÉM.','ELA AMA AÇAÍ.','A TAUANE CANTA NO PALCO.','ELA DANÇA COM A FADA JUJUBA.','TODO MUNDO BATE PALMA!'];
+const TEXT=['A TAUANE MORA EM BELÉM.','ELA AMA AÇAÍ.','A TAUANE CANTA NO PALCO.','ELA DANÇA COM A FADA MEL.','TODO MUNDO BATE PALMA!'];
 const SV=(inner,bg='url(#kSky)')=>`<svg viewBox="0 0 400 240" role="img"><rect width="400" height="240" fill="${bg}"/>${inner}</svg>`;
 const SH=(cx,cy,rx,ry,o=.22)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#1c0622" opacity="${o}"/>`;
 const shine=(cx,cy,rx,ry,r=-25,o=.75)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#kShine)" opacity="${o}" transform="rotate(${r} ${cx} ${cy})"/>`;
@@ -694,7 +694,7 @@ carimbo:SV(`<path d="M0 30q100 30 200 0t200 0" stroke="#3a2a10" stroke-width="2"
 const IMG={palco:"img/palco.jpg",sapo:"img/sapo.jpg",acai:"img/acai.jpg",carimbo:"img/carimbo.jpg",lebre:"img/lebre.jpg",gato:"img/gato.jpg",porcos:"img/porcos.jpg",macaco:"img/macaco.jpg",cigarra:"img/cigarra.jpg",chapeu:"img/chapeu.jpg",chuva:"img/chuva.jpg",cobra:"img/cobra.jpg",curupira:"img/curupira.jpg",vitoria:"img/vitoria.jpg"};
 const pic=k=>IMG[k]?`<img src="${IMG[k]}" alt="">`:PICS[k];
 const STORIES=[
- {g:'Histórias',n:'curta',t:'O palco da Tauane',p:'palco',s:['A TAUANE MORA EM BELÉM.','TODO DIA, ELA TOMA AÇAÍ.','UM DIA, A FADA JUJUBA APARECEU NA JANELA.','A FADA CHAMOU: VAMOS PARA O PALCO?','ENTÃO A TAUANE CANTOU E DANÇOU.','A FADA JUJUBA DANÇOU COM ELA.','NO FIM, TODO MUNDO BATEU PALMA!']},
+ {g:'Histórias',n:'curta',t:'O palco da Tauane',p:'palco',s:['A TAUANE MORA EM BELÉM.','TODO DIA, ELA TOMA AÇAÍ.','UM DIA, A FADA MEL APARECEU NA JANELA.','A FADA CHAMOU: VAMOS PARA O PALCO?','ENTÃO A TAUANE CANTOU E DANÇOU.','A FADA MEL DANÇOU COM ELA.','NO FIM, TODO MUNDO BATEU PALMA!']},
  {g:'Histórias',n:'curta',t:'O sapo e a chuva',p:'sapo',s:['O SAPO ESTAVA COM MUITO CALOR.','ELE OLHOU PARA O CÉU E PEDIU CHUVA.','ENTÃO VEIO UMA NUVEM BEM GORDA.','PINGO, PINGO, PINGO... E O SAPO PULOU NA POÇA.','TCHIBUM! QUE ALEGRIA!']},
  {g:'Histórias',n:'longa',t:'A lebre e a tartaruga',p:'lebre',s:['A LEBRE CORRIA MUITO E RIA DA TARTARUGA.','ENTÃO A TARTARUGA CHAMOU A LEBRE PARA UMA CORRIDA.','A LEBRE SAIU NA FRENTE, BEM RÁPIDA.','NO MEIO DO CAMINHO, ELA PAROU PARA DORMIR.','ENQUANTO ISSO, A TARTARUGA ANDAVA DEVAGAR, SEM PARAR.','QUANDO A LEBRE ACORDOU, JÁ ERA TARDE.','A TARTARUGA GANHOU A CORRIDA, DEVAGARINHO!']},
  {g:'Histórias',n:'curta',t:'O gato e a bola',p:'gato',s:['O GATO VIU UMA BOLA ROLAR.','ELE CORREU ATRÁS DA BOLA, BEM RÁPIDO.','MAS A BOLA CAIU NO RIO!','O GATO FICOU NA BEIRA, MUITO TRISTE.','ENTÃO UM PEIXE EMPURROU A BOLA DE VOLTA.','E O GATO GANHOU UM AMIGO NOVO.']},
@@ -714,7 +714,7 @@ const COLS=[
  ['Bichos da Amazônia',[['🦜','Arara'],['🐒','Macaco'],['🐊','Jacaré'],['🦥','Bicho-preguiça'],['🐢','Jabuti'],['🐸','Sapo'],['🦋','Borboleta'],['🐟','Peixe'],['🐍','Cobra'],['🐆','Onça'],['🐬','Boto'],['🦩','Flamingo']]],
  ['Comidinhas do Pará',[['🫐','Açaí'],['🥭','Manga'],['🍌','Banana'],['🍍','Abacaxi'],['🥥','Coco'],['🍫','Chocolate'],['🍦','Sorvete'],['🧁','Bolinho'],['🍓','Morango'],['🍉','Melancia'],['🥞','Tapioca'],['🍿','Pipoca']]],
  ['Palco e música',[['🎤','Microfone'],['🎸','Guitarra'],['🥁','Tambor'],['🎹','Teclado'],['🎺','Trompete'],['🎻','Violino'],['🎧','Fone'],['🎵','Nota musical'],['🎶','Melodia'],['💃','Dançarina'],['🪩','Globo de luz'],['⭐','Estrela']]],
- ['Magia da fada Jujuba',[['🧚','Fada'],['🌟','Estrela brilhante'],['✨','Brilhos'],['🌈','Arco-íris'],['🦄','Unicórnio'],['👑','Coroa'],['💎','Diamante'],['🔮','Bola mágica'],['🪄','Varinha'],['🌙','Lua'],['☀️','Sol'],['💖','Coração']]],
+ ['Magia da fada Mel',[['🧚','Fada'],['🌟','Estrela brilhante'],['✨','Brilhos'],['🌈','Arco-íris'],['🦄','Unicórnio'],['👑','Coroa'],['💎','Diamante'],['🔮','Bola mágica'],['🪄','Varinha'],['🌙','Lua'],['☀️','Sol'],['💖','Coração']]],
  ['Natureza',[['🌸','Flor de cerejeira'],['🌺','Hibisco'],['🌻','Girassol'],['🌷','Tulipa'],['🍀','Trevo'],['🌴','Palmeira'],['🌵','Cacto'],['🍄','Cogumelo'],['🌊','Onda'],['⛅','Nuvem'],['🌋','Vulcão'],['🔥','Fogo']]]];
 const STK=COLS.flatMap(([c,l])=>l.map(([e,n])=>({e,n,c})));
 const LEVELS=[[0,'Leitora iniciante'],[25,'Leitora curiosa'],[50,'Caçadora de sílabas'],[75,'Detetive das letras'],[100,'Estrela da leitura'],[125,'Fada das palavras'],[150,'Rainha do karaokê'],[180,'Guardiã das histórias'],[220,'Mestra das sílabas'],[270,'Super leitora'],[330,'Lenda do Pará'],[400,'Fada madrinha da leitura']];
@@ -878,7 +878,7 @@ function escolha(){const p=wpick(PAIRS,x=>x.join(' / '));const t=pick(p);g={p:sh
  G.innerHTML=`<button class="btn gold" id="hear" style="font-size:22px;padding:14px 30px">Ouvir de novo</button>
  <div class="row" id="ch">${g.p.map(x=>`<button class="choice" data-w="${x}">${x}</button>`).join('')}</div>
  <div class="row"><button class="btn alt" id="nx">Outra rodada</button></div>
- <div class="msg">Qual palavra a fada Jujuba falou?</div>`;
+ <div class="msg">Qual palavra a fada Mel falou?</div>`;
  $('hear').onclick=()=>say(t,.7);
  $('nx').onclick=escolha;
  const lockCh=v=>[...$('ch').children].forEach(c=>c.disabled=v);
@@ -950,7 +950,7 @@ function ditado(){const w=deal('ditado',x=>x.w.length<=7);const L=[...w.w];
  <div class="row"><button class="btn gold" id="hear">Ouvir</button><button class="btn alt" id="slow">Ouvir devagar</button></div>
  <div class="slots" id="slots"></div><div class="keys" id="keys">${g.keys.map(c=>`<button class="key" data-c="${c}">${c}</button>`).join('')}</div>
  <div class="row"><button class="btn alt" id="bk">Apagar</button><button class="btn" id="ck">Conferir</button><button class="btn alt" id="nx">Outra palavra</button></div>
- <div class="msg">Escreva a palavra que a fada Jujuba falou</div>`;
+ <div class="msg">Escreva a palavra que a fada Mel falou</div>`;
  const draw=()=>{$('slots').innerHTML=L.map((_,i)=>`<div class="slot lt ${g.typed[i]?'on':''} ${g.bad.includes(i)?'bad':''}">${g.typed[i]||''}</div>`).join('')};draw();
  $('hear').onclick=()=>say(w.w);
  $('slow').onclick=async()=>{for(const x of w.s)await say(x,.6)};
@@ -1000,7 +1000,7 @@ function raspa(){const tc=train&&CAT[train].f?train:null;const w=tc?deal('raspa-
   c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up)});
  say('Descubra a palavra!')}
 
-/* 7 Corrida da Jujuba */
+/* 7 Corrida da Mel */
 const CAR=`<svg viewBox="0 0 120 110"><ellipse cx="60" cy="104" rx="46" ry="6" fill="#000" opacity=".3"/>
  <g fill="#ffd9ef" opacity=".85"><ellipse cx="34" cy="30" rx="18" ry="10" transform="rotate(-25 34 30)"/><ellipse cx="86" cy="30" rx="18" ry="10" transform="rotate(25 86 30)"/></g>
  <circle cx="60" cy="38" r="22" fill="url(#kBerry)"/><ellipse cx="53" cy="28" rx="7" ry="4" fill="#fff" opacity=".45"/><path d="M60 16q-2-12 10-14q0 12-10 14z" fill="#7ccf6b"/>
@@ -1068,7 +1068,7 @@ const start=d=>{start0();
  $('pzSave').onclick=()=>{PR.txt=$('pzIn').value.trim();PR.meta=Math.max(st.stars+1,parseInt($('pzMeta').value)||0);$('pzMeta').value=PR.meta;savePR();drawStars()};
  $('pzDel').onclick=()=>{PR={txt:'',meta:0};$('pzIn').value='';savePR();drawStars()};
  document.querySelectorAll('#menu button').forEach(()=>{});
- if(IMG.palco){const h=document.querySelector('.hero svg');if(h){const im=document.createElement('img');im.className='heroimg';im.src=IMG.palco;im.alt='A Tauane cantando no palco ao lado da fada Jujuba';h.replaceWith(im)}}if(d&&d.stars>st.stars)st.stars=d.stars;drawStars();drawRep();
+ if(IMG.palco){const h=document.querySelector('.hero svg');if(h){const im=document.createElement('img');im.className='heroimg';im.src=IMG.palco;im.alt='A Tauane cantando no palco ao lado da fada Mel';h.replaceWith(im)}}if(d&&d.stars>st.stars)st.stars=d.stars;drawStars();drawRep();
  $('repClr').onclick=()=>{st.miss={};save();drawRep()};
  $('ref').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const k=b.dataset.c;train=CAT[k].f?k:null;open({monte:1,escolha:2,letra:4}[CAT[k].go]);G.scrollIntoView({behavior:'smooth',block:'start'})};
  document.querySelectorAll('#menu button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==(d&&d.game||0)));
