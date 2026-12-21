@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>O palco da Tauane</title>
-<meta name="claude:search" content="Site de joguinhos de leitura para uma criança em alfabetização, com tema de palco pop, açaí e Belém. A criança bate palmas nas sílabas, monta palavras com sílabas, acha figuras que começam com uma letra, raspa as sílabas de uma palavra escondida, escreve palavras ditadas, ouve e escolhe a palavra certa entre pares parecidos e lê histórias infantis e lendas amazônicas ilustradas em eco, ganhando estrelas e figurinhas. Visual noturno roxo-açaí com rosa e dourado, letras grandes e voz que lê as palavras.">
+<meta name="claude:search" content="Site de joguinhos de leitura para uma criança em alfabetização, com tema de palco pop, açaí e Belém. A criança bate palmas nas sílabas, monta palavras com sílabas, acha figuras que começam com uma letra, dirige um carrinho para pegar sílabas, raspa as sílabas de uma palavra escondida, escreve palavras ditadas, ouve e escolhe a palavra certa entre pares parecidos e lê histórias infantis e lendas amazônicas ilustradas em eco, ganhando estrelas e figurinhas. Visual noturno roxo-açaí com rosa e dourado, letras grandes e voz que lê as palavras.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -231,6 +231,7 @@ h2{font-size:clamp(28px,4vw,40px);margin-bottom:16px}
     <button id="m1" data-g="1"><i>bo + la</i><b>Monte a palavra</b><small>Coloque as sílabas na ordem</small></button>
     <button id="m2" data-g="2"><i>pato?</i><b>Ouça e escolha</b><small>Qual palavra a fada Jujuba falou?</small></button>
     <button id="m5" data-g="5"><i>_ _ _ _</i><b>Ditado da Jujuba</b><small>Ouça a palavra e escreva com as letras</small></button>
+    <button id="m7" data-g="7"><i>vrum!</i><b>Corrida da Jujuba</b><small>Dirija o carrinho e pegue as sílabas certas</small></button>
     <button id="m3" data-g="3"><i>lá lá</i><b>Karaokê de histórias</b><small>Ouça, repita e leia sozinha</small></button>
   </div>
 </div>
@@ -267,6 +268,14 @@ h2{font-size:clamp(28px,4vw,40px);margin-bottom:16px}
 .sy canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:20px;touch-action:none;cursor:pointer}
 .sy.lock canvas{opacity:.45;cursor:not-allowed}.sy.next{box-shadow:0 0 0 4px var(--gold),0 0 24px #ffd34d88}
 .sy.done{background:#521a60;box-shadow:0 0 0 3px var(--pink)}
+.road{position:relative;width:min(100%,420px);height:min(62vh,480px);border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#3d1449,#24092c);box-shadow:0 0 0 3px #ff6fae55,inset 0 0 40px #0008;touch-action:none;user-select:none;-webkit-user-select:none}
+.road .ln{position:absolute;top:0;bottom:0;width:6px;margin-left:-3px;background:repeating-linear-gradient(180deg,#ffd34d99 0 26px,transparent 26px 52px);animation:dash 1.2s linear infinite}
+@keyframes dash{to{background-position:0 52px}}
+.road .it{position:absolute;left:0;top:0;width:30%;margin-left:-15%;display:grid;place-items:center;font-family:var(--read);font-weight:700;font-size:clamp(26px,6vw,36px);color:#2a0b33;background:linear-gradient(180deg,#ffe58a,#ffbf1f);border-radius:18px;padding:10px 0;box-shadow:0 5px 0 #b8860b,inset 0 2px 0 #fff8;will-change:transform}
+.road .it.ok{background:linear-gradient(180deg,#c8f79c,#3fbf6a)}.road .it.no{background:linear-gradient(180deg,#ffb3c8,#ff4f9a)}
+.road .car{position:absolute;bottom:10px;left:0;width:30%;margin-left:-15%;transition:transform .18s ease-out}
+.road .car svg{width:100%;height:auto;display:block}.road .car.bump{animation:sh .4s}
+.ctl{display:flex;gap:16px;justify-content:center}.ctl button{width:96px;height:72px;font-size:34px;font-weight:800;border-radius:22px}.ctl #hear2{font-size:18px;width:auto;padding:0 18px}
 .mystery{width:clamp(110px,26vw,150px);aspect-ratio:1;border-radius:28px;display:grid;place-items:center;font-family:var(--title);font-size:64px;color:#2a0b33;background:linear-gradient(180deg,#ffe58a,#ffbf1f);box-shadow:0 6px 0 #b8860b,inset 0 2px 0 #fff8}
 .mystery.show{background:var(--deep);box-shadow:0 0 0 3px var(--gold);font-size:clamp(70px,14vw,100px)}
 .choice{font-family:var(--read);font-weight:700;font-size:clamp(36px,8vw,60px);background:var(--deep);border:4px solid #5c1d6d;padding:10px 28px;min-width:200px;letter-spacing:.04em}
@@ -991,7 +1000,61 @@ function raspa(){const tc=train&&CAT[train].f?train:null;const w=tc?deal('raspa-
   c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up)});
  say('Descubra a palavra!')}
 
-const GAMES=[palmas,monte,escolha,karaoke,letra,ditado,raspa];
+/* 7 Corrida da Jujuba */
+const CAR=`<svg viewBox="0 0 120 110"><ellipse cx="60" cy="104" rx="46" ry="6" fill="#000" opacity=".3"/>
+ <g fill="#ffd9ef" opacity=".85"><ellipse cx="34" cy="30" rx="18" ry="10" transform="rotate(-25 34 30)"/><ellipse cx="86" cy="30" rx="18" ry="10" transform="rotate(25 86 30)"/></g>
+ <circle cx="60" cy="38" r="22" fill="url(#kBerry)"/><ellipse cx="53" cy="28" rx="7" ry="4" fill="#fff" opacity=".45"/><path d="M60 16q-2-12 10-14q0 12-10 14z" fill="#7ccf6b"/>
+ <ellipse cx="52" cy="40" rx="4" ry="5" fill="#fff"/><ellipse cx="68" cy="40" rx="4" ry="5" fill="#fff"/><circle cx="52" cy="41" r="2.6" fill="#1c0622"/><circle cx="68" cy="41" r="2.6" fill="#1c0622"/><path d="M54 49q6 5 12 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+ <path d="M14 76q0-20 20-22h52q20 2 20 22v12H14z" fill="url(#kPinkU)"/><path d="M30 56h60l-8-14H38z" fill="#bfe8ff" opacity=".8"/><rect x="20" y="70" width="80" height="6" rx="3" fill="#fff" opacity=".35"/>
+ <circle cx="34" cy="90" r="11" fill="#2a0b33"/><circle cx="34" cy="90" r="5" fill="#ffd34d"/><circle cx="86" cy="90" r="11" fill="#2a0b33"/><circle cx="86" cy="90" r="5" fill="#ffd34d"/>
+ <circle cx="18" cy="74" r="4" fill="#fff6c2"/><circle cx="102" cy="74" r="4" fill="#fff6c2"/></svg>`;
+function lookAlike(sy){const out=new Set();const V='AEIOUÃÕÁÉÍÓÚÂÊÔ';
+ const sw={P:'B',B:'P',T:'D',D:'T',F:'V',V:'F',C:'G',G:'C',M:'N',N:'M'};
+ if(/^[BCDFGPTV][RL]/.test(sy))out.add(sy[0]+sy.slice(2));
+ if(sy.length>2&&/[RSLMNZ]$/.test(sy)&&V.includes(sy[sy.length-2]))out.add(sy.slice(0,-1));
+ if(sw[sy[0]])out.add(sw[sy[0]]+sy.slice(1));
+ const vi=[...sy].findIndex(c=>V.includes(c));if(vi>=0){const nv={A:'O',O:'U',E:'I',I:'E',U:'O'}[sy[vi]];if(nv)out.add(sy.slice(0,vi)+nv+sy.slice(vi+1))}
+ if(/^[BCDFGPTV][AEIOU]/.test(sy)&&sy.length===2)out.add(sy[0]+'R'+sy.slice(1));
+ out.delete(sy);return [...out]}
+function corrida(){const tc=train&&CAT[train].f?train:null;const w=tc?deal('corrida-'+tc,x=>x.s.length>1&&x.s.length<5&&CAT[tc].f(x)):deal('corrida',x=>x.s.length>1&&x.s.length<5);
+ g={w,i:0,lane:1,items:[],err:false,last:0,wait:0};
+ G.innerHTML=`<div class="row" style="align-items:center"><div class="pic" style="font-size:56px">${w.e}</div><div class="slots" id="slots">${w.s.map(()=>`<div class="slot lt"></div>`).join('')}</div></div>
+ <div class="road" id="road"><div class="ln" style="left:33.3%"></div><div class="ln" style="left:66.6%"></div><div class="car" id="car">${CAR}</div></div>
+ <div class="ctl"><button class="btn alt" id="lf" aria-label="Para a esquerda">◀</button><button class="btn alt" id="hear2">Ouvir</button><button class="btn alt" id="rt" aria-label="Para a direita">▶</button></div>
+ <div class="row"><button class="btn alt" id="nx">Outra palavra</button></div>
+ <div class="msg">Pegue a sílaba certa: ${w.s[0]}</div>`;
+ const road=$('road'),car=$('car'),X=k=>[16.6,50,83.3][k];
+ const place=()=>car.style.transform=`translateX(${road.clientWidth*X(g.lane)/100}px)`;place();
+ const mv=d=>{g.lane=Math.max(0,Math.min(2,g.lane+d));place()};
+ $('lf').onclick=()=>mv(-1);$('rt').onclick=()=>mv(1);$('nx').onclick=corrida;$('hear2').onclick=()=>say(w.s[g.i]||w.w,.8);
+ const kd=e=>{if(!road.isConnected){removeEventListener('keydown',kd);return}if(e.key==='ArrowLeft')mv(-1);if(e.key==='ArrowRight')mv(1)};addEventListener('keydown',kd);
+ let sx=null;road.onpointerdown=e=>{sx=e.clientX};road.onpointerup=e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;
+  if(Math.abs(dx)>30)mv(dx>0?1:-1);else{const r=road.getBoundingClientRect();const k=Math.floor((e.clientX-r.left)/r.width*3);mv(Math.sign(k-g.lane))}};
+ const wave=()=>{const sy=w.s[g.i];let opts=lookAlike(sy);if(opts.length<2){const pool=shuffle([...new Set(WORDS.flatMap(x=>x.s))].filter(x=>x!==sy));opts=opts.concat(pool)}
+  const set=shuffle([sy,...shuffle(opts).slice(0,2)]);
+  g.items=set.map((t,k)=>{const el=document.createElement('div');el.className='it';el.textContent=t;el.style.left=X(k)+'%';road.appendChild(el);return {el,t,k,y:-70,done:false}});
+  say(sy,.8)};
+ const fill=()=>{[...$('slots').children].forEach((x,k)=>{x.textContent=k<g.i?w.s[k]:'';x.classList.toggle('on',k<g.i);x.classList.toggle('cur',k===g.i)})};fill();
+ const speed=()=>road.clientHeight/6.5;
+ let t0=null;const step=ts=>{if(!road.isConnected)return;if(t0==null)t0=ts;const dt=Math.min(.05,(ts-t0)/1000);t0=ts;
+  if(g.wait>0){g.wait-=dt;if(g.wait<=0&&g.i<w.s.length)wave()}
+  else{const carTop=road.clientHeight-car.offsetHeight-10;let passed=true;
+   for(const it of g.items){if(it.done)continue;it.y+=speed()*dt;it.el.style.transform=`translateY(${it.y}px)`;
+    if(it.y+it.el.offsetHeight>carTop+20&&it.y<carTop+car.offsetHeight-30&&it.k===g.lane){it.done=true;hit(it)}
+    if(it.y>road.clientHeight){it.done=true;it.el.remove()}else passed=false}
+   if(passed&&g.items.length&&g.wait<=0){const got=g.items.some(x=>x.ok);g.items.forEach(x=>x.el.remove());g.items=[];
+    if(!got){msg(`Essa passou! Procure de novo: ${w.s[g.i]}`)}g.wait=.9}}
+  requestAnimationFrame(step)};
+ const hit=async it=>{if(it.t===w.s[g.i]&&!g.items.some(x=>x.ok)){it.ok=true;it.el.classList.add('ok');g.i++;fill();
+   g.items.forEach(x=>{if(x!==it){x.done=true;x.el.style.opacity='.25'}});
+   if(g.i<w.s.length){msg(`Isso! Agora: ${w.s[g.i]}`);await say(it.t,.8)}
+   else{msg('Palavra completa!');$('slots').querySelectorAll('.slot').forEach(x=>x.classList.add('good'));await say(w.w);const c=pick(YES);msg(c);win();sayP(c,1);
+    setTimeout(()=>{if(road.isConnected)corrida()},2600)}}
+  else if(!it.ok){it.el.classList.add('no');car.classList.add('bump');setTimeout(()=>car.classList.remove('bump'),400);
+   if(!g.err){miss('Corrida: '+w.w);again('corrida',w)}g.err=true;msg(`Ops! Essa era ${it.t}. A certa é ${w.s[g.i]}.`);say(it.t,.8)}};
+ setTimeout(()=>{if(!road.isConnected)return;say(w.w).then(()=>{if(road.isConnected){g.wait=.3;requestAnimationFrame(step)}})},300)}
+
+const GAMES=[palmas,monte,escolha,karaoke,letra,ditado,raspa,corrida];
 const open=n=>{st.game=n;try{speechSynthesis.cancel()}catch(e){}
  document.querySelectorAll('#menu button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==n));GAMES[n]()};
 $('menu').onclick=e=>{const b=e.target.closest('button');if(!b)return;train=null;open(+b.dataset.g);G.scrollIntoView({behavior:'smooth',block:'start'})};
