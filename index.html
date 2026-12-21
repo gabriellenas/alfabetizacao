@@ -481,6 +481,36 @@ LET.V.push(['VESTIDO','👗'],['VIOLINO','🎻'],['VEADO','🦌']);LET.T.push(['
 LET.C.push(['CAMELO','🐫'],['COCO','🥥'],['CANOA','🛶']);LET.G.push(['GARRAFA','🍾'],['GUITARRA','🎸'],['GOLFINHO','🐬']);LET.M.push(['MORANGO','🍓'],['MILHO','🌽'],['MEIA','🧦']);
 LET.S.push(['SOPA','🍲'],['SALADA','🥗'],['SINO','🔔']);LET.R.push(['ROBÔ','🤖'],['RÉGUA','📏'],['RAIO','⚡']);LET.A.push(['ARANHA','🕷️'],['ARARA','🦜'],['ANJO','👼']);
 const TWIN={P:'B',B:'P',F:'V',V:'F',T:'D',D:'T',C:'G',G:'C'};
+const LETX={
+A:'ABELHA🐝 AVIÃO✈️ ABACAXI🍍 ANEL💍 ÁRVORE🌳 ARANHA🕷️ ARARA🦜 ANJO👼 ABACATE🥑 ALFACE🥬',
+B:'BOLA⚽ BANANA🍌 BARCO⛵ BOLO🎂 BALÃO🎈 BALEIA🐋 BOTA👢 BONECA🪆 BATATA🥔 BICICLETA🚲',
+C:'CASA🏠 CAVALO🐴 COELHO🐰 COBRA🐍 CORAÇÃO💖 CAMELO🐫 COCO🥥 CANOA🛶 CACHORRO🐶 COROA👑',
+D:'DADO🎲 DENTE🦷 DINOSSAURO🦕 DOCE🍬 DIAMANTE💎 DRAGÃO🐉 DEDO☝️ DANÇARINA💃 DISCO💿 DOUTORA👩‍⚕️',
+E:'ELEFANTE🐘 ESTRELA⭐ ESCOLA🏫 ESCOVA🪥 ENVELOPE✉️ ESPELHO🪞 ESCADA🪜 ESQUILO🐿️ ESPIGA🌽 ESTÁTUA🗽',
+F:'FOGO🔥 FLOR🌸 FOCA🦭 FADA🧚 FOGUETE🚀 FORMIGA🐜 FOLHA🍃 FLAMINGO🦩 FEIJÃO🫘 FONE🎧',
+G:'GATO🐱 GALINHA🐔 GOTA💧 GORILA🦍 GALO🐓 GARRAFA🍾 GUITARRA🎸 GOLFINHO🐬 GARFO🍴',
+I:'IGREJA⛪ ILHA🏝️ ÍMÃ🧲 IOIÔ🪀 IGUANA🦎',
+J:'JACARÉ🐊 JANELA🪟 JOANINHA🐞 JABUTI🐢 JOIA💍 JORNAL📰 JUDÔ🥋 JOGO🎮 JIPE🚙',
+L:'LEÃO🦁 LUA🌙 LIMÃO🍋 LÁPIS✏️ LOBO🐺 LARANJA🍊 LIVRO📖 LÂMPADA💡 LUVA🧤 LAGARTA🐛 LEITE🥛',
+M:'MACACO🐒 MAÇÃ🍎 MELANCIA🍉 MOTO🏍️ MÚSICA🎵 MORANGO🍓 MILHO🌽 MEIA🧦 MALA🧳 MOCHILA🎒 MÃO✋ MEL🍯',
+N:'NAVIO🚢 NUVEM☁️ NARIZ👃 NEVE❄️ NOVELO🧶 NINHO🪺 NOITE🌃',
+O:'OVO🥚 OVELHA🐑 OLHO👁️ ORELHA👂 ÔNIBUS🚌 ONDA🌊 ONÇA🐆 OSSO🦴 ÓCULOS👓 OURO🪙',
+P:'PATO🦆 PEIXE🐟 PIPOCA🍿 PÃO🍞 PIRULITO🍭 PIANO🎹 PERA🍐 PANDA🐼 PINGUIM🐧 PIPA🪁 PRESENTE🎁',
+Q:'QUEIJO🧀 QUADRO🖼️ QUATRO4️⃣',
+R:'RATO🐭 RELÓGIO⌚ ROSA🌹 RAPOSA🦊 REI🤴 ROBÔ🤖 RÉGUA📏 RAIO⚡ RODA🛞 RAINHA👸',
+S:'SAPO🐸 SOL☀️ SORVETE🍦 SAPATO👟 SEREIA🧜‍♀️ SOPA🍲 SALADA🥗 SINO🔔 SUCO🧃 SOFÁ🛋️ SACOLA🛍️',
+T:'TOMATE🍅 TARTARUGA🐢 TREM🚂 TESOURA✂️ TELEFONE☎️ TIGRE🐯 TUBARÃO🦈 TAMBOR🥁 TUCANO🦜 TOMADA🔌 TROFÉU🏆',
+U:'UVA🍇 URSO🐻 UNICÓRNIO🦄 UNHA💅 URUBU🐦‍⬛',
+V:'VACA🐄 VELA🕯️ VIOLÃO🎸 VULCÃO🌋 VASSOURA🧹 VESTIDO👗 VIOLINO🎻 VEADO🦌 VASO🏺',
+X:'XÍCARA☕ XADREZ♟️ XAMPU🧴',
+Z:'ZEBRA🦓 ZERO0️⃣ ZABUMBA🪘'};
+for(const k of Object.keys(LET))delete LET[k];
+for(const [k,v] of Object.entries(LETX))LET[k]=v.split(' ').map(t=>{const m=t.match(/^([A-ZÁÂÃÉÊÍÓÔÕÚÇ]+)(.+)$/u);return [m[1],m[2]]});
+Object.assign(TWIN,{Q:'C',X:'S',Z:'S'});
+let letDeck=[];const figDeck={};
+const nextLetter=()=>{if(!letDeck.length){letDeck=shuffle(Object.keys(LET))}return letDeck.pop()};
+const twoFigs=L=>{let d=figDeck[L];if(!d||d.length<2){d=figDeck[L]=shuffle(LET[L])}return [d.pop(),d.pop()]};
+
 const TEXT=['A TAUANE MORA EM BELÉM.','ELA AMA AÇAÍ.','A TAUANE CANTA NO PALCO.','ELA DANÇA COM A FADA JUJUBA.','TODO MUNDO BATE PALMA!'];
 const SV=(inner,bg='url(#kSky)')=>`<svg viewBox="0 0 400 240" role="img"><rect width="400" height="240" fill="${bg}"/>${inner}</svg>`;
 const SH=(cx,cy,rx,ry,o=.22)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#1c0622" opacity="${o}"/>`;
@@ -881,8 +911,8 @@ function karaoke(i,keep){if(!keep)playTok++;g={i:i??0,mode:'ouvir',n:0,busy:fals
  $('nx').onclick=()=>karaoke((g.i+1)%TX.length)}
 
 /* 4 Letra do começo */
-function letra(){const L=wpick(Object.keys(LET),x=>'Letra '+x);
- const right=shuffle(LET[L]).slice(0,2);
+function letra(){const L=nextLetter();
+ const right=twoFigs(L);
  const others=Object.keys(LET).filter(x=>x!==L);
  const d1=TWIN[L]||pick(others);const d2=pick(others.filter(x=>x!==d1));
  const wrong=[pick(LET[d1]),pick(LET[d2])];
@@ -897,7 +927,7 @@ function letra(){const L=wpick(Object.keys(LET),x=>'Letra '+x);
  $('figs').onclick=async e=>{const b=e.target.closest('.fig');if(!b||b.classList.contains('ok'))return;const x=g.items[+b.dataset.i];
   if(x[2]){b.classList.add('ok');g.found++;await say(x[0],.7);
    if(g.found===2){cheer(g.err?'Isso! Você olhou de novo e achou!':pick(YES));win();setTimeout(letra,3200)}else msg('Muito bem! Falta uma.')}
-  else{b.classList.add('no','shake');setTimeout(()=>b.classList.remove('shake'),400);if(!g.err)miss('Letra '+L);g.err=true;
+  else{b.classList.add('no','shake');setTimeout(()=>b.classList.remove('shake'),400);if(!g.err){miss('Letra '+L);letDeck.splice(Math.max(0,letDeck.length-3),0,L)}g.err=true;
    msg(`${x[0]} começa com ${x[0][0]}. Procure o ${L}!`);await say(`${x[0]} começa com ${x[0][0]}`,.75)}};
  lockF(true);setTimeout(()=>intro().then(()=>lockF(false)),300)}
 
