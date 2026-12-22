@@ -345,6 +345,11 @@ h2{font-size:clamp(28px,4vw,40px);margin-bottom:16px}
 .lv{display:grid;gap:3px;min-width:120px;flex:1;max-width:280px}.lv b{font-family:var(--title);font-size:15px;color:var(--gold);line-height:1.1}
 .bar{display:block;height:10px;border-radius:9px;background:#3d1449;overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#ff6fae,#ffd34d);transition:width .4s}.bar.gold i{background:linear-gradient(90deg,#ffd34d,#fff3a0)}
 .quest{background:#1c0622}.qbox[hidden]{display:none!important}.qrow{display:flex;gap:10px 20px;flex-wrap:wrap;align-items:center}.qbox{display:grid;gap:4px;min-width:220px;flex:1;font-weight:800;font-size:15px}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.book{position:relative;aspect-ratio:3/4;border-radius:10px 20px 20px 10px;padding:14px 12px 12px 22px;display:grid;align-content:space-between;justify-items:center;text-align:center;
+ background:linear-gradient(135deg,hsl(var(--h) 70% 58%),hsl(var(--h) 65% 38%));box-shadow:inset 10px 0 0 #0003,0 6px 0 #14041a,0 12px 24px #0007;color:#fff;transition:transform .15s}
+.book:hover{transform:translateY(-4px) rotate(-1deg)}.book .bc{font-size:56px;line-height:1;margin-top:8px}.book b{font-family:var(--title);font-size:18px;line-height:1.1}.book small{font-weight:800;background:#0004;border-radius:99px;padding:2px 10px}
+.bookOpen{max-width:min(720px,94vw)!important;width:100%;max-height:88vh;overflow:auto}.bookOpen .album{width:100%;grid-template-columns:repeat(auto-fill,minmax(86px,1fr))}
 .colT{font-size:20px;margin:18px 0 10px;color:var(--gold)}.colT span{font-size:14px;color:var(--soft);font-family:'Nunito',sans-serif}
 .st{display:grid!important;place-items:center;align-content:center;gap:2px}.st span{font-size:40px;line-height:1}.st small{font-size:12px;font-weight:800;color:var(--soft);text-align:center;padding:0 4px}
 .st.shiny{background:linear-gradient(160deg,#fff3a0,#ffbf1f)!important;border-color:#fff!important}.st.shiny small{color:#5c1d6d}
@@ -358,7 +363,7 @@ h2{font-size:clamp(28px,4vw,40px);margin-bottom:16px}
 <section class="band" style="background:var(--deep)">
 <div class="wrap">
   <h2>Álbum de figurinhas</h2>
-  <p class="small" style="margin-bottom:6px">A cada 3 estrelas, uma figurinha nova. A carta dourada vem quando ela cumpre a missão do dia: no máximo uma por dia.</p>
+  <p class="small" style="margin-bottom:6px">Toque num livrinho para abrir a coleção. A cada 3 estrelas, uma figurinha nova.</p>
   <p class="small" id="albumInfo" style="margin-bottom:12px"></p>
   <div id="album"></div>
 </div>
@@ -742,6 +747,13 @@ const COLS=[
  ['Palco e música',[['🎤','Microfone'],['🎸','Guitarra'],['🥁','Tambor'],['🎹','Teclado'],['🎺','Trompete'],['🎻','Violino'],['🎧','Fone'],['🎵','Nota musical'],['🎶','Melodia'],['💃','Dançarina'],['🪩','Globo de luz'],['⭐','Estrela']]],
  ['Magia da fada Mel',[['🧚','Fada'],['🌟','Estrela brilhante'],['✨','Brilhos'],['🌈','Arco-íris'],['🦄','Unicórnio'],['👑','Coroa'],['💎','Diamante'],['🔮','Bola mágica'],['🪄','Varinha'],['🌙','Lua'],['☀️','Sol'],['💖','Coração']]],
  ['Natureza',[['🌸','Flor de cerejeira'],['🌺','Hibisco'],['🌻','Girassol'],['🌷','Tulipa'],['🍀','Trevo'],['🌴','Palmeira'],['🌵','Cacto'],['🍄','Cogumelo'],['🌊','Onda'],['⛅','Nuvem'],['🌋','Vulcão'],['🔥','Fogo']]]];
+COLS.push(
+ ['Lendas do Pará',[['🧜‍♀️','Iara'],['🐬','Boto'],['🐍','Cobra Grande'],['🔥','Curupira'],['🌸','Vitória-régia'],['🫐','Iaçá do açaí'],['🌕','Lua de Naiá'],['🛶','Canoa'],['🌳','Samaúma'],['🦜','Papagaio'],['🌊','Rio Amazonas'],['🥁','Curimbó']]],
+ ['Brinquedos',[['🧸','Ursinho'],['🪀','Ioiô'],['🪁','Pipa'],['🎈','Balão'],['🪆','Boneca'],['🎲','Dado'],['🧩','Quebra-cabeça'],['🛴','Patinete'],['🚲','Bicicleta'],['⚽','Bola'],['🎮','Videogame'],['🪅','Piñata']]],
+ ['Fundo do mar',[['🐳','Baleia'],['🐠','Peixinho'],['🐙','Polvo'],['🦀','Caranguejo'],['🦑','Lula'],['🐚','Concha'],['🪸','Coral'],['🦈','Tubarão'],['🐡','Baiacu'],['🐢','Tartaruga'],['🦭','Foca'],['🦐','Camarão']]],
+ ['Espaço',[['🚀','Foguete'],['🌍','Terra'],['🪐','Saturno'],['🌙','Lua'],['⭐','Estrela'],['☄️','Cometa'],['🛸','Disco voador'],['👩‍🚀','Astronauta'],['🔭','Telescópio'],['🌞','Sol'],['🌌','Galáxia'],['🛰️','Satélite']]],
+ ['Profissões',[['👩‍🏫','Professora'],['👩‍⚕️','Médica'],['🧑‍🚒','Bombeiro'],['👩‍🍳','Cozinheira'],['🧑‍🌾','Agricultor'],['🧑‍🔧','Mecânico'],['👩‍🎨','Pintora'],['👩‍🔬','Cientista'],['🧑‍✈️','Piloto'],['👩‍🎤','Cantora'],['🧑‍💻','Programador'],['💃','Dançarina']]],
+ ['Transportes',[['🚗','Carro'],['🚌','Ônibus'],['✈️','Avião'],['🚂','Trem'],['🚢','Navio'],['⛵','Barco a vela'],['🚁','Helicóptero'],['🚜','Trator'],['🚒','Caminhão de bombeiro'],['🚑','Ambulância'],['🏍️','Moto'],['🚤','Lancha']]]);
 const STK=COLS.flatMap(([c,l])=>l.map(([e,n])=>({e,n,c})));
 const LEVELS=[[0,'Leitora iniciante'],[25,'Leitora curiosa'],[50,'Caçadora de sílabas'],[75,'Detetive das letras'],[100,'Estrela da leitura'],[125,'Fada das palavras'],[150,'Rainha do karaokê'],[180,'Guardiã das histórias'],[220,'Mestra das sílabas'],[270,'Super leitora'],[330,'Lenda do Pará'],[400,'Fada madrinha da leitura']];
 const GOAL=10;
@@ -753,9 +765,9 @@ const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.f
 let st={stars:0,game:0};
 try{const s=JSON.parse(localStorage.getItem('ingridh')||'{}');if(s.stars)st.stars=s.stars}catch(e){}
 st.miss={};st.day=null;
-try{const s=JSON.parse(localStorage.getItem('ingridh')||'{}');if(s.day)st.day=s.day;if(s.plays)st.plays=s.plays;if(s.gold!=null)st.gold=s.gold;if(s.missions)st.missions=s.missions}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('ingridh')||'{}');if(s.day)st.day=s.day;if(s.plays)st.plays=s.plays;if(s.gold!=null)st.gold=s.gold;if(s.missions)st.missions=s.missions;if(s.aulas)st.aulas=s.aulas;if(s.base2!=null)st.base2=s.base2}catch(e){}
 try{const s=JSON.parse(localStorage.getItem('ingridh')||'{}');if(s.miss)st.miss=s.miss}catch(e){}
-const save=()=>{try{localStorage.setItem('ingridh',JSON.stringify({stars:st.stars,miss:st.miss,day:st.day,plays:st.plays,gold:st.gold,missions:st.missions}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('ingridh',JSON.stringify({stars:st.stars,miss:st.miss,day:st.day,plays:st.plays,gold:st.gold,missions:st.missions,aulas:st.aulas,base2:st.base2}))}catch(e){}};
 const miss=k=>{st.miss[k]=(st.miss[k]||0)+1;save();drawRep()};
 const wpick=(a,key)=>{const w=a.map(x=>1+3*(st.miss[key(x)]||0));let r=Math.random()*w.reduce((x,y)=>x+y,0);for(let i=0;i<a.length;i++){if((r-=w[i])<0)return a[i]}return a[a.length-1]};
 const CAT={
@@ -808,7 +820,9 @@ const readLine=(ws,rate=.95)=>new Promise(r=>{
   u.onend=end;u.onerror=end;speechSynthesis.speak(u);setTimeout(end,2000+txt.length*160)}catch(e){fake();setTimeout(end,txt.length*90)}});
 const say=(t,rate)=>{try{speechSynthesis.cancel()}catch(e){};return sayP(t,rate)};
 
-const got=n=>Math.min(STK.length,Math.floor(n/3)),shiny=n=>Math.min(STK.length,Math.max(0,Math.floor((n-STK.length*3)/5)));
+const got=n=>{const a=Math.min(60,Math.floor(n/3));if(a<60)return a;const base=st.base2??180;return Math.min(STK.length,60+(n>base?Math.floor((n-base)/3):0))};
+const nextAt=()=>{const G=got(st.stars);if(G>=STK.length)return null;if(G<60)return (G+1)*3;return (st.base2??180)+(G-59)*3};
+const shiny=n=>Math.min(60,Math.max(0,Math.floor((n-180)/5)));
 const lvl=n=>{let k=0;LEVELS.forEach((l,i)=>{if(n>=l[0])k=i});return k};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 let PR={txt:'',meta:0};try{Object.assign(PR,JSON.parse(localStorage.getItem('tauane-premio')||'{}'))}catch(e){}
@@ -821,17 +835,20 @@ const drawStars=()=>{$('starCount').textContent=st.stars;
  $('dayTxt').textContent=st.day.n>=GOAL?'Missão de hoje cumprida!':`Missão de hoje: ${st.day.n} de ${GOAL} estrelas`;$('dayBar').style.width=Math.min(100,st.day.n/GOAL*100)+'%';
  const pz=$('prize');if(PR.txt&&PR.meta>0){pz.hidden=false;const f=PR.meta-st.stars;$('pzTxt').textContent=f>0?`Prêmio combinado: ${PR.txt}. Faltam ${f} estrelas!`:`Você conseguiu o prêmio: ${PR.txt}! Mostre para a professora.`;$('pzBar').style.width=Math.min(100,st.stars/PR.meta*100)+'%'}else pz.hidden=true;
  if(st.gold==null){st.gold=shiny(st.stars);st.missions=st.missions||[];save()}
+ if(st.base2==null){st.base2=Math.max(180,st.stars);save()}
  const G1=got(st.stars),S1=Math.min(STK.length,st.gold);
- $('albumInfo').textContent=G1<STK.length?`${G1} de ${STK.length} figurinhas. A próxima chega com ${(G1+1)*3} estrelas.`:`Álbum completo! Agora você tem ${S1} cartas douradas.`;
- $('albumInfo').textContent+=` Carta dourada: 1 por dia, quando cumprir a missão de hoje (${GOAL} estrelas).`;
- $('album').innerHTML=COLS.map(([c,l],ci)=>`<h3 class="colT">${c} <span>${l.filter((_,i)=>ci*12+i<G1).length}/${l.length}</span></h3><div class="album">${l.map(([e,n],i)=>{const x=ci*12+i;return x<G1?`<div class="st got ${x<S1?'shiny':''}"><span>${e}</span><small>${n}</small></div>`:`<div class="st lock"><span>?</span><small>${(x+1)*3} ★</small></div>`}).join('')}</div>`).join('')};
+ const na=nextAt();$('albumInfo').textContent=`${G1} de ${STK.length} figurinhas e ${S1} cartas douradas. `+(na?`A próxima figurinha chega com ${na} estrelas. `:'Todas as figurinhas conquistadas! ')+`Carta dourada: 1 por dia, ao cumprir a missão de hoje.`;
+ $('album').innerHTML='<div class="books">'+COLS.map(([c,l],ci)=>{const n=l.filter((_,i)=>ci*12+i<G1).length;const cov=n?l[n-1][0]:'❔';return `<button class="book" data-c="${ci}" style="--h:${(ci*47)%360}"><span class="bc">${cov}</span><b>${c}</b><small>${n}/${l.length}${n===l.length?' · completo!':''}</small></button>`}).join('')+'</div>';
+ $('album').onclick=e=>{const b=e.target.closest('.book');if(!b)return;const ci=+b.dataset.c,[c,l]=COLS[ci];const o=$('pop');
+  o.innerHTML=`<div class="popc bookOpen"><b>${c}</b><div class="album">${l.map(([em,nm],i)=>{const x=ci*12+i;return x<G1?`<div class="st got ${x<S1?'shiny':''}"><span>${em}</span><small>${nm}</small></div>`:`<div class="st lock"><span>?</span><small>${x<60?(x+1)*3:(st.base2??180)+(x-59)*3} ★</small></div>`}).join('')}</div><button class="btn gold" id="popOk">Fechar o livrinho</button></div>`;
+  o.hidden=false;$('popOk').onclick=()=>{o.hidden=true}}};
 const showPrize=(t,sub,e,sp,bl='Guardar no álbum')=>{const o=$('pop');o.innerHTML=`<div class="popc ${sp?'shiny':''}"><div class="pope">${e}</div><b>${t}</b><p>${sub}</p><button class="btn gold" id="popOk">${bl}</button></div>`;o.hidden=false;$('popOk').onclick=()=>{o.hidden=true}};
 const boom=()=>{const c=['#ff6fae','#ffd34d','#7ccf6b','#fff'];$('boom').innerHTML=Array.from({length:40},()=>`<i style="left:${Math.random()*100}%;background:${pick(c)};animation-delay:${Math.random()*.5}s"></i>`).join('');setTimeout(()=>$('boom').innerHTML='',2300)};
 const win=()=>{const b0=got(st.stars),l0=lvl(st.stars);if(!st.day||st.day.d!==today())st.day={d:today(),n:0};const d0=st.day.n;
  st.stars++;st.day.n++;save();drawStars();
  let t=null;
  if(d0<GOAL&&st.day.n>=GOAL){st.gold=(st.gold||0)+1;st.missions=st.missions||[];if(!st.missions.includes(today()))st.missions.push(today());save();drawStars();
-  const k=STK[(st.gold-1)%STK.length];t=['Missão cumprida! Carta dourada!',`Carta dourada: ${k.n}. Volte amanhã para a próxima missão!`,k.e,true]}
+  const k=STK[(st.gold-1)%Math.max(1,got(st.stars))];t=['Missão cumprida! Carta dourada!',`Carta dourada: ${k.n}. Volte amanhã para a próxima missão!`,k.e,true]}
  else if(lvl(st.stars)>l0)t=['Subiu de nível!',`Agora você é: ${LEVELS[lvl(st.stars)][1]}`,'🏆',false];
  else if(got(st.stars)>b0){const k=STK[got(st.stars)-1];t=[`Figurinha nova: ${k.n}!`,`Coleção ${k.c}`,k.e,false]}
  if(PR.meta>0&&st.stars===PR.meta)t=['Prêmio conquistado!',PR.txt,'🎁',true];
@@ -1217,7 +1234,7 @@ function gravar(){const pool=[...STORIES.filter(x=>x.n==='curta').flatMap(x=>x.s
 function relatorio(){const c={};for(const [k,n] of Object.entries(st.miss))cats(k).forEach(x=>c[x]=(c[x]||0)+n);
  const cs=Object.entries(c).sort((a,b)=>b[1]-a[1]);const m={};for(const [k,n] of Object.entries(st.miss)){const w=k.includes(': ')?k.split(': ')[1]:k;m[w]=(m[w]||0)+n}
  const ws=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,12).map(x=>x[0]);const pl=Object.entries(st.plays||{}).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([k,n])=>`${NAMES[k]} (${n}x)`);
- const d=new Date();return [`Relatório de leitura da Tauane — ${d.toLocaleDateString('pt-BR')}`,'',`Estrelas: ${st.stars} no total (${st.day&&st.day.d===today()?st.day.n:0} hoje)`,`Nível: ${LEVELS[lvl(st.stars)][1]}`,`Figurinhas: ${got(st.stars)} de ${STK.length}`,`Cartas douradas: ${st.gold||0}`,`Missões cumpridas: ${(st.missions||[]).length}${(st.missions||[]).length?' ('+st.missions.slice(-10).map(x=>x.split('-').reverse().slice(0,2).join('/')).join(', ')+')':''}`,
+ const d=new Date();return [`Relatório de leitura da Tauane — ${d.toLocaleDateString('pt-BR')}`,'',`Estrelas: ${st.stars} no total (${st.day&&st.day.d===today()?st.day.n:0} hoje)`,`Nível: ${LEVELS[lvl(st.stars)][1]}`,`Figurinhas: ${got(st.stars)} de ${STK.length}`,`Cartas douradas: ${st.gold||0}`,`Aulas da Mel: ${AULAS.map(x=>medal(x.k)?x.t+' '+({'🥇':'(ouro)','🥈':'(prata)','🥉':'(bronze)'}[medal(x.k)]):'').filter(Boolean).join(', ')||'nenhuma feita ainda'}`,`Missões cumpridas: ${(st.missions||[]).length}${(st.missions||[]).length?' ('+st.missions.slice(-10).map(x=>x.split('-').reverse().slice(0,2).join('/')).join(', ')+')':''}`,
   pl.length?`Jogos que mais usou: ${pl.join(', ')}`:'','',cs.length?'Dificuldades (erros por tipo):':'Ainda sem erros anotados.',...cs.map(([k,n])=>`- ${CAT[k].t}: ${n} (${CAT[k].ex})`),'',ws.length?`Palavras para reforçar: ${ws.join(', ')}`:'',
   cs.length?`Sugestão: treinar "${CAT[cs[0][0]].t.toLowerCase()}" com o botão Treinar agora, em sessões curtas de 10 a 15 minutos, pedindo que leia devagar, com o dedo embaixo da palavra.`:''].filter((x,k,a)=>x!==''||a[k-1]!=='').join('\n')}
 
@@ -1235,32 +1252,71 @@ const AULAS=[
  {k:'CH',t:'CH',hl:['CH'],cat:'dig',ex:'O C e o H juntos fazem o som CH, de CHUVA. É o mesmo som do X de XÍCARA.',
   fam:['CHA','CHE','CHI','CHO','CHU'],cmp:[['CAVE','CHAVE'],['CAPA','CHAPA'],['COCO','CHOCO']],
   ws:[['CHAVE','🔑'],['CHUVA','🌧️'],['CHAPÉU','🎩'],['CHINELO','🩴'],['BOLACHA','🍪'],['CACHORRO','🐶']]},
- {k:'RR',t:'R e RR',hl:['RR'],cat:'dig',ex:'No meio da palavra, um R sozinho é fraquinho: CARO. Com dois R, o som fica forte: CARRO.',
+ {k:'RR',t:'R e RR',qf:'Qual palavra tem RR?',hl:['RR'],cat:'dig',ex:'No meio da palavra, um R sozinho é fraquinho: CARO. Com dois R, o som fica forte: CARRO.',
   fam:['RRA','RRE','RRI','RRO','RRU'],cmp:[['CARO','CARRO'],['MURO','MURRO'],['ERA','ERRA']],
   ws:[['CARRO','🚗'],['CACHORRO','🐶'],['GARRAFA','🍾'],['GUITARRA','🎸'],['TERRA','🌎'],['MACARRÃO','🍝']]},
- {k:'FIM',t:'Letra no fim da sílaba',ft:'Sílabas que terminam com letra',pw:'Palavras com letra no fim da sílaba',hl:['R','S','L'],coda:true,cat:'coda',ex:'Algumas sílabas terminam com uma letra a mais: POR-TA. Fale bem devagar e escute o R no final do POR. Não deixe ele fugir!',
+ {k:'FIM',t:'Letra no fim da sílaba',qf:'Qual palavra tem uma letra no fim da sílaba, como POR-TA?',ft:'Sílabas que terminam com letra',pw:'Palavras com letra no fim da sílaba',hl:['R','S','L'],coda:true,cat:'coda',ex:'Algumas sílabas terminam com uma letra a mais: POR-TA. Fale bem devagar e escute o R no final do POR. Não deixe ele fugir!',
   fam:['AR','ER','IR','OR','UR','AS','ES','IS','OS','US','AL','EL','OL'],cmp:[['POTA','PORTA'],['PATA','PASTA'],['CAMA','CALMA'],['BACO','BARCO']],
   ws:[['PORTA','🚪'],['CESTA','🧺'],['BALDE','🪣'],['BARCO','⛵'],['FESTA','🎉'],['POLVO','🐙']]},
- {k:'PR',t:'Duas consoantes juntas',ft:'Consoantes de mãos dadas',pw:'Palavras com duas consoantes juntas',hl:['PR','BR','TR','FL','BL','CR','GR','PL','CL','FR','DR','GL'],cat:'enc',ex:'Às vezes duas consoantes andam de mãos dadas: o P e o R fazem PR. Fale as duas, sem pular nenhuma: PRA.',
+ {k:'PR',t:'Duas consoantes juntas',qf:'Qual palavra tem duas consoantes juntas, como PRA?',ft:'Consoantes de mãos dadas',pw:'Palavras com duas consoantes juntas',hl:['PR','BR','TR','FL','BL','CR','GR','PL','CL','FR','DR','GL'],cat:'enc',ex:'Às vezes duas consoantes andam de mãos dadas: o P e o R fazem PR. Fale as duas, sem pular nenhuma: PRA.',
   fam:['PRA','BRA','TRA','CRA','GRA','FLA','BLA','PLA'],cmp:[['PATO','PRATO'],['BOTA','BROTA'],['FOR','FLOR'],['TEM','TREM']],
   ws:[['PRATO','🍽️'],['BRAÇO','💪'],['BLUSA','👚'],['FLOR','🌸'],['TREM','🚂'],['PRAIA','🏖️']]},
  {k:'PB',t:'Sons parecidos',ft:'Os sons irmãos',pw:'Palavras com sons irmãos',hl:['P','B','T','D','F','V'],first:true,cat:'sons',ex:'P e B são irmãos. Ponha a mão no pescoço: no B ele treme, no P não treme. O mesmo acontece com T e D, F e V.',
   fam:['PA','BA','TA','DA','FA','VA'],cmp:[['PATO','BATO'],['TIA','DIA'],['FACA','VACA'],['GOLA','COLA']],
   ws:[['PATO','🦆'],['BOLA','⚽'],['DADO','🎲'],['TOMATE','🍅'],['FOCA','🦭'],['VACA','🐄']]}];
 let aulaK=0;
+/* Desafio e revisão da Aula da Mel */
+const medal=k=>{const r=(st.aulas||{})[k];if(!r)return '';if(r.d&&new Set(r.d).size>=2)return '🥇';if(r.d&&r.d.length)return '🥈';return '🥉'};
+const hasPat=(w,a)=>a.first?false:hlWord(w,a).includes('<b>');
+const findW=w=>WORDS.find(x=>x.w===w);
+const badH=v=>/(^|[^CLN])H/.test(v);
+const relev=(v,sy,a)=>a.cat==='coda'?v===sy.slice(0,-1):a.cat==='enc'?v===sy[0]+sy.slice(2):a.cat==='sons'?(v.slice(1)===sy.slice(1)&&v[0]!==sy[0]):a.cat==='dig'?!v.includes('H')||v.length<sy.length:false;
+const altChunk=(sy,a)=>{let out=[];if(a.cat==='dig'){if(sy.includes('H'))out.push(sy.replace('H',''));if(sy.includes('RR'))out.push(sy.replace('RR','R'))}
+ lookAlike(sy).forEach(v=>{if(!out.includes(v))out.push(v)});out=out.filter(v=>v!==sy&&!badH(v));if(a.cat==='dig')out=out.filter(v=>v[0]===sy[0]);
+ const r=out.filter(v=>relev(v,sy,a)),o=out.filter(v=>!relev(v,sy,a));return r.length?[r[0],...shuffle([...r.slice(1),...o])]:out};
+const wrongOf=(w,a)=>{const o=[];if(a.cat==='dig'){for(const p of ['NH','LH','CH']){if(w.includes(p))o.push(w.replace(p,p[0]==='C'?'C':p[0]))}if(w.includes('RR'))o.push(w.replace('RR','R'))}
+ const e=findW(w);if(e)variantsOf(e).forEach(v=>{if(!o.includes(v))o.push(v)});const f=o.filter(v=>v!==w&&!badH(v));return [...f.filter((v,i)=>i<1||a.cat!=='dig'),...f.slice(1)].filter((v,i,x)=>x.indexOf(v)===i)};
+function makeQs(a,n=5){const ws=shuffle(a.ws.map(([w,e])=>({w,e,x:findW(w)})));const others=AULAS.filter(b=>b!==a).flatMap(b=>b.ws).filter(([w])=>!hasPat(w,a));const qs=[];let t=0;
+ for(let r=0;qs.length<n&&r<n*3;r++){const it=ws[r%ws.length];const type=['find','fill','hear'][(t++)%3];
+  if(type==='find'&&!a.first&&others.length>=2){const o=shuffle(others).slice(0,2);qs.push({type,a,q:a.qf||`Qual palavra tem ${a.t}?`,ops:shuffle([[it.w,it.e,1],...o.map(([w,e])=>[w,e,0])]),say:it.w});continue}
+  if(type==='fill'&&it.x&&it.x.s.length>1){const k=it.x.s.findIndex((sy,i)=>a.first?i===0:hlWord(sy,a).includes('<b>')||(a.cat==='dig'&&/NH|LH|CH/.test(sy)));const sy=it.x.s[k];if(k>=0){const alts=altChunk(sy,a);if(alts.length){
+   qs.push({type,a,q:'Complete a palavra:',e:it.e,shown:it.x.s.map((x,i)=>i===k?'<u>__</u>':x).join(''),ops:shuffle([[sy,'',1],...alts.slice(0,2).map(v=>[v,'',0])]),say:it.w});continue}}}
+  const wr=wrongOf(it.w,a);if(wr.length)qs.push({type:'hear',a,q:'Ouça e escolha a escrita certa:',e:it.e,ops:shuffle([[it.w,'',1],...wr.slice(0,2).map(v=>[v,'',0])]),say:it.w,auto:true})}
+ return qs.slice(0,n)}
+function quiz(qs,title,onEnd){let i=0,ok=0;const one=()=>{const q=qs[i];let tried=false;
+  G.innerHTML=`<p class="small">${title} · pergunta ${i+1} de ${qs.length}</p><h3 style="font-size:26px">${q.q}</h3>
+  ${q.e?`<div class="pic">${q.e}</div>`:''}${q.shown?`<div class="word">${q.shown}</div>`:''}
+  <div class="row" id="qops">${q.ops.map((o,k)=>`<button class="choice" data-k="${k}" style="font-size:clamp(26px,6vw,40px);min-width:0">${o[1]?`<span style="font-size:.9em">${o[1]}</span> `:''}${o[0]}</button>`).join('')}</div>
+  <div class="row">${q.auto?'<button class="btn gold" id="qh">Ouvir de novo</button>':''}</div><div class="msg">${q.auto?'Escute com atenção…':'Leia com calma antes de tocar.'}</div>`;
+  if(q.auto){$('qh').onclick=()=>say(q.say,.75);setTimeout(()=>say(q.say,.75),300)}
+  $('qops').onclick=async e=>{const b=e.target.closest('.choice');if(!b||b.disabled)return;const o=q.ops[+b.dataset.k];
+   if(o[2]){b.classList.add('ok');[...$('qops').children].forEach(c=>c.disabled=true);if(!tried)ok++;msg(tried?'Isso, agora sim!':pick(YES));await say(q.say,.85);await wait(500);i++;i<qs.length?one():end()}
+   else{b.classList.add('shake');b.disabled=true;setTimeout(()=>b.classList.remove('shake'),400);if(!tried)miss('Aula: '+q.say);tried=true;msg('Quase! Olhe de novo com calma.');say(q.say,.7)}}};
+ const end=()=>{const all=ok===qs.length;if(ok>=qs.length-1){win()}onEnd(ok,qs.length);
+  G.innerHTML=`<div class="pic">${all?'🏅':ok>=qs.length-1?'⭐':'💪'}</div><h3 style="font-size:28px">Você acertou ${ok} de ${qs.length}!</h3>
+  <p class="small" style="max-width:520px">${all?'Acertou tudo! Faça de novo amanhã para ganhar a medalha de ouro: é repetindo em outro dia que o som fica guardado na memória.':ok>=qs.length-1?'Quase tudo! Ganhou uma estrela. Tente de novo para acertar todas.':'Vamos rever a aula e tentar de novo? Cada vez fica mais fácil.'}</p>
+  <div class="row"><button class="btn gold" id="qa">Fazer de novo</button><button class="btn alt" id="qb">Voltar para a aula</button></div><div class="msg"></div>`;
+  $('qa').onclick=()=>quiz(title==='Revisão'?reviewQs():makeQs(qs[0].a),title,onEnd);$('qb').onclick=aula;sayP(`Você acertou ${ok} de ${qs.length}!`,1)};
+ one()}
+const doneAula=k=>(ok,n)=>{st.aulas=st.aulas||{};const r=st.aulas[k]||(st.aulas[k]={d:[]});if(ok===n&&!r.d.includes(today()))r.d.push(today());save()};
+const reviewQs=()=>{const ks=Object.keys(st.aulas||{});const pool=ks.length?AULAS.filter(a=>ks.includes(a.k)):AULAS;let qs=[];for(const a of shuffle(pool))qs=qs.concat(makeQs(a,2));return shuffle(qs).slice(0,6)};
+
 const hlWord=(w,a)=>{if(a.first)return `<b>${w[0]}</b>${w.slice(1)}`;
  if(a.coda){let out='',i=0;const V='AEIOUÃÕÁÉÍÓÚÂÊÔ';while(i<w.length){const c=w[i];if(/[RSL]/.test(c)&&i>0&&V.includes(w[i-1])&&(i===w.length-1||!V.includes(w[i+1]))&&!(c==='R'&&w[i+1]==='R')&&!(c==='S'&&w[i+1]==='S')){out+=`<b>${c}</b>`}else out+=c;i++}return out}
  const re=new RegExp('('+a.hl.join('|')+')','g');return w.replace(re,'<b>$1</b>')};
 function aula(){const a=AULAS[aulaK];
- G.innerHTML=`<div class="chips" id="atabs">${AULAS.map((x,k)=>`<button class="chip" data-k="${k}" aria-pressed="${k===aulaK}">${x.t}</button>`).join('')}</div>
+ G.innerHTML=`<div class="chips" id="atabs">${AULAS.map((x,k)=>`<button class="chip" data-k="${k}" aria-pressed="${k===aulaK}">${medal(x.k)?medal(x.k)+' ':''}${x.t}</button>`).join('')}<button class="chip" id="arev" style="border-color:var(--gold)">🔁 Revisão do dia</button></div>
  <div class="lesson">
   <div class="lstep"><span>1</span><div><h3>A Mel explica</h3><p>${a.ex}</p><button class="btn alt" id="aEx">Ouvir a explicação</button></div></div>
   <div class="lstep"><span>2</span><div><h3>${a.ft||'A família do '+a.t}</h3><p class="small">Toque em cada uma e repita em voz alta.</p><div class="tiles" id="aFam">${a.fam.map(x=>`<button class="tile" style="min-width:0;font-size:clamp(24px,5vw,34px)">${x}</button>`).join('')}</div></div></div>
   <div class="lstep"><span>3</span><div><h3>Compare e escute a diferença</h3><div class="pairs" id="aCmp">${a.cmp.map(([x,y])=>`<div><button class="choice">${x}</button><i>→</i><button class="choice">${hlWord(y,a)}</button></div>`).join('')}</div></div></div>
   <div class="lstep"><span>4</span><div><h3>${a.pw||'Palavras com '+a.t}</h3><div class="figs" id="aWs">${a.ws.map(([w,e])=>`<button class="fig" data-w="${w}"><span>${e}</span><em style="visibility:visible">${hlWord(w,a)}</em></button>`).join('')}</div></div></div>
-  <div class="lstep"><span>5</span><div><h3>Agora pratique</h3><p class="small">Monte palavras só com esse som. Depois, tente no Ditado e na Corrida.</p><button class="btn gold" id="aGo">Praticar ${a.t}</button></div></div>
+  <div class="lstep"><span>5</span><div><h3>Desafio da aula</h3><p class="small">5 perguntas para ver se o som ficou guardado. ${medal(a.k)==='🥇'?'Medalha de ouro: som dominado!':medal(a.k)==='🥈'?'Acerte tudo de novo em outro dia para ganhar a medalha de ouro.':'Acerte tudo para ganhar medalha!'}</p><button class="btn gold" id="aQz">Começar o desafio</button></div></div>
+  <div class="lstep"><span>6</span><div><h3>Treino extra</h3><p class="small">Monte palavras só com esse som. Depois, tente no Ditado e na Corrida.</p><button class="btn alt" id="aGo">Praticar ${a.t}</button></div></div>
  </div>`;
- $('atabs').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;aulaK=+b.dataset.k;aula()};
+ $('atabs').onclick=e=>{const b=e.target.closest('.chip');if(!b||b.id==='arev')return;aulaK=+b.dataset.k;aula()};
+ $('arev').onclick=()=>{const qs=reviewQs();quiz(qs,'Revisão',()=>{})};
+ $('aQz').onclick=()=>quiz(makeQs(a),'Desafio: '+a.t,doneAula(a.k));
  $('aEx').onclick=()=>say(a.ex,.95);
  $('aFam').onclick=e=>{const b=e.target.closest('.tile');if(b)say(b.textContent,.7)};
  $('aCmp').onclick=async e=>{const b=e.target.closest('.choice');if(!b)return;const r=b.parentElement.querySelectorAll('.choice');for(const x of r){x.classList.add('ok');await say(x.textContent,.75);x.classList.remove('ok')}};
