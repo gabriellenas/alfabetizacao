@@ -358,7 +358,7 @@ h2{font-size:clamp(28px,4vw,40px);margin-bottom:16px}
 <section class="band" style="background:var(--deep)">
 <div class="wrap">
   <h2>Álbum de figurinhas</h2>
-  <p class="small" style="margin-bottom:6px">A cada 3 estrelas, uma figurinha nova. Depois de completar o álbum, vêm as figurinhas brilhantes, a cada 5 estrelas.</p>
+  <p class="small" style="margin-bottom:6px">A cada 3 estrelas, uma figurinha nova. A carta dourada vem quando ela cumpre a missão do dia: no máximo uma por dia.</p>
   <p class="small" id="albumInfo" style="margin-bottom:12px"></p>
   <div id="album"></div>
 </div>
@@ -753,9 +753,9 @@ const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.f
 let st={stars:0,game:0};
 try{const s=JSON.parse(localStorage.getItem('ingridh')||'{}');if(s.stars)st.stars=s.stars}catch(e){}
 st.miss={};st.day=null;
-try{const s=JSON.parse(localStorage.getItem('ingridh')||'{}');if(s.day)st.day=s.day;if(s.plays)st.plays=s.plays}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('ingridh')||'{}');if(s.day)st.day=s.day;if(s.plays)st.plays=s.plays;if(s.gold!=null)st.gold=s.gold;if(s.missions)st.missions=s.missions}catch(e){}
 try{const s=JSON.parse(localStorage.getItem('ingridh')||'{}');if(s.miss)st.miss=s.miss}catch(e){}
-const save=()=>{try{localStorage.setItem('ingridh',JSON.stringify({stars:st.stars,miss:st.miss,day:st.day,plays:st.plays}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('ingridh',JSON.stringify({stars:st.stars,miss:st.miss,day:st.day,plays:st.plays,gold:st.gold,missions:st.missions}))}catch(e){}};
 const miss=k=>{st.miss[k]=(st.miss[k]||0)+1;save();drawRep()};
 const wpick=(a,key)=>{const w=a.map(x=>1+3*(st.miss[key(x)]||0));let r=Math.random()*w.reduce((x,y)=>x+y,0);for(let i=0;i<a.length;i++){if((r-=w[i])<0)return a[i]}return a[a.length-1]};
 const CAT={
@@ -820,18 +820,20 @@ const drawStars=()=>{$('starCount').textContent=st.stars;
  if(!st.day||st.day.d!==today())st.day={d:today(),n:0};
  $('dayTxt').textContent=st.day.n>=GOAL?'Missão de hoje cumprida!':`Missão de hoje: ${st.day.n} de ${GOAL} estrelas`;$('dayBar').style.width=Math.min(100,st.day.n/GOAL*100)+'%';
  const pz=$('prize');if(PR.txt&&PR.meta>0){pz.hidden=false;const f=PR.meta-st.stars;$('pzTxt').textContent=f>0?`Prêmio combinado: ${PR.txt}. Faltam ${f} estrelas!`:`Você conseguiu o prêmio: ${PR.txt}! Mostre para a professora.`;$('pzBar').style.width=Math.min(100,st.stars/PR.meta*100)+'%'}else pz.hidden=true;
- const G1=got(st.stars),S1=shiny(st.stars);
- $('albumInfo').textContent=G1<STK.length?`${G1} de ${STK.length} figurinhas. A próxima chega com ${(G1+1)*3} estrelas.`:`Álbum completo! Agora você ganha figurinhas brilhantes: ${S1} de ${STK.length}. A próxima chega com ${STK.length*3+(S1+1)*5} estrelas.`;
+ if(st.gold==null){st.gold=shiny(st.stars);st.missions=st.missions||[];save()}
+ const G1=got(st.stars),S1=Math.min(STK.length,st.gold);
+ $('albumInfo').textContent=G1<STK.length?`${G1} de ${STK.length} figurinhas. A próxima chega com ${(G1+1)*3} estrelas.`:`Álbum completo! Agora você tem ${S1} cartas douradas.`;
+ $('albumInfo').textContent+=` Carta dourada: 1 por dia, quando cumprir a missão de hoje (${GOAL} estrelas).`;
  $('album').innerHTML=COLS.map(([c,l],ci)=>`<h3 class="colT">${c} <span>${l.filter((_,i)=>ci*12+i<G1).length}/${l.length}</span></h3><div class="album">${l.map(([e,n],i)=>{const x=ci*12+i;return x<G1?`<div class="st got ${x<S1?'shiny':''}"><span>${e}</span><small>${n}</small></div>`:`<div class="st lock"><span>?</span><small>${(x+1)*3} ★</small></div>`}).join('')}</div>`).join('')};
 const showPrize=(t,sub,e,sp,bl='Guardar no álbum')=>{const o=$('pop');o.innerHTML=`<div class="popc ${sp?'shiny':''}"><div class="pope">${e}</div><b>${t}</b><p>${sub}</p><button class="btn gold" id="popOk">${bl}</button></div>`;o.hidden=false;$('popOk').onclick=()=>{o.hidden=true}};
 const boom=()=>{const c=['#ff6fae','#ffd34d','#7ccf6b','#fff'];$('boom').innerHTML=Array.from({length:40},()=>`<i style="left:${Math.random()*100}%;background:${pick(c)};animation-delay:${Math.random()*.5}s"></i>`).join('');setTimeout(()=>$('boom').innerHTML='',2300)};
-const win=()=>{const b0=got(st.stars),s0=shiny(st.stars),l0=lvl(st.stars);if(!st.day||st.day.d!==today())st.day={d:today(),n:0};const d0=st.day.n;
+const win=()=>{const b0=got(st.stars),l0=lvl(st.stars);if(!st.day||st.day.d!==today())st.day={d:today(),n:0};const d0=st.day.n;
  st.stars++;st.day.n++;save();drawStars();
  let t=null;
- if(lvl(st.stars)>l0)t=['Subiu de nível!',`Agora você é: ${LEVELS[lvl(st.stars)][1]}`,'🏆',false];
+ if(d0<GOAL&&st.day.n>=GOAL){st.gold=(st.gold||0)+1;st.missions=st.missions||[];if(!st.missions.includes(today()))st.missions.push(today());save();drawStars();
+  const k=STK[(st.gold-1)%STK.length];t=['Missão cumprida! Carta dourada!',`Carta dourada: ${k.n}. Volte amanhã para a próxima missão!`,k.e,true]}
+ else if(lvl(st.stars)>l0)t=['Subiu de nível!',`Agora você é: ${LEVELS[lvl(st.stars)][1]}`,'🏆',false];
  else if(got(st.stars)>b0){const k=STK[got(st.stars)-1];t=[`Figurinha nova: ${k.n}!`,`Coleção ${k.c}`,k.e,false]}
- else if(shiny(st.stars)>s0){const k=STK[shiny(st.stars)-1];t=[`Figurinha brilhante: ${k.n}!`,'Uma versão dourada e rara',k.e,true]}
- else if(d0<GOAL&&st.day.n>=GOAL)t=['Missão de hoje cumprida!',`${GOAL} estrelas hoje. Que orgulho!`,'🎯',false];
  if(PR.meta>0&&st.stars===PR.meta)t=['Prêmio conquistado!',PR.txt,'🎁',true];
  if(t){boom();setTimeout(()=>{showPrize(...t);say(t[0]+' '+t[1])},900)}};
 const msg=t=>{const m=document.querySelector('.msg');if(m)m.textContent=t};
@@ -1215,7 +1217,7 @@ function gravar(){const pool=[...STORIES.filter(x=>x.n==='curta').flatMap(x=>x.s
 function relatorio(){const c={};for(const [k,n] of Object.entries(st.miss))cats(k).forEach(x=>c[x]=(c[x]||0)+n);
  const cs=Object.entries(c).sort((a,b)=>b[1]-a[1]);const m={};for(const [k,n] of Object.entries(st.miss)){const w=k.includes(': ')?k.split(': ')[1]:k;m[w]=(m[w]||0)+n}
  const ws=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,12).map(x=>x[0]);const pl=Object.entries(st.plays||{}).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([k,n])=>`${NAMES[k]} (${n}x)`);
- const d=new Date();return [`Relatório de leitura da Tauane — ${d.toLocaleDateString('pt-BR')}`,'',`Estrelas: ${st.stars} no total (${st.day&&st.day.d===today()?st.day.n:0} hoje)`,`Nível: ${LEVELS[lvl(st.stars)][1]}`,`Figurinhas: ${got(st.stars)} de ${STK.length}`,
+ const d=new Date();return [`Relatório de leitura da Tauane — ${d.toLocaleDateString('pt-BR')}`,'',`Estrelas: ${st.stars} no total (${st.day&&st.day.d===today()?st.day.n:0} hoje)`,`Nível: ${LEVELS[lvl(st.stars)][1]}`,`Figurinhas: ${got(st.stars)} de ${STK.length}`,`Cartas douradas: ${st.gold||0}`,`Missões cumpridas: ${(st.missions||[]).length}${(st.missions||[]).length?' ('+st.missions.slice(-10).map(x=>x.split('-').reverse().slice(0,2).join('/')).join(', ')+')':''}`,
   pl.length?`Jogos que mais usou: ${pl.join(', ')}`:'','',cs.length?'Dificuldades (erros por tipo):':'Ainda sem erros anotados.',...cs.map(([k,n])=>`- ${CAT[k].t}: ${n} (${CAT[k].ex})`),'',ws.length?`Palavras para reforçar: ${ws.join(', ')}`:'',
   cs.length?`Sugestão: treinar "${CAT[cs[0][0]].t.toLowerCase()}" com o botão Treinar agora, em sessões curtas de 10 a 15 minutos, pedindo que leia devagar, com o dedo embaixo da palavra.`:''].filter((x,k,a)=>x!==''||a[k-1]!=='').join('\n')}
 
